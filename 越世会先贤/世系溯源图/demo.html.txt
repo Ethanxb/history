@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>矿石图谱·溯源录</title>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+    <script src="./d3.v7.min.js"></script>
+    <script src="./jquery-3.7.1.min.js"></script>
+    <style>
+        /* 基础设置：确保容器无裁剪，支持图谱扩展 */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: auto;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'ZCOOL XiaoWei', serif;
+        }
+        body, .scroll-wrap, .scroll-inner, .dd1 {
+            background: #f8f4e9 url(./imgs/宣纸细纹.png) repeat;
+            color: #382b1e;
+            line-height: 1.6;
+        }
+        /* 卷轴框架：调整内芯为外层边框容器 */
+        .scroll-wrap {
+            width: 100%;
+            min-height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+        }
+        .scroll-bar {
+            height: 24px;
+            width: 100%;
+            background: url(./imgs/木纹细.png) repeat-x center, linear-gradient(180deg, #c8aa85, #d9c3a8, #c8aa85);
+            background-blend-mode: overlay;
+            border-radius: 0;
+            box-shadow: 0 2px 4px rgba(150, 120, 80, 0.2);
+            z-index: 10;
+        }
+        .scroll-top { border-bottom: 1px solid rgba(150, 120, 80, 0.3); }
+        .scroll-bottom { border-top: 1px solid rgba(150, 120, 80, 0.3); }
+        /* 导航栏：保留原有样式 */
+        #momoland {
+            height: 80px;
+            background: linear-gradient(180deg, #5a4430, #6b523a);
+            border-bottom: 1px solid #d9c3a8;
+            box-shadow: 0 2px 5px rgba(90, 68, 48, 0.1);
+            display: flex;
+            align-items: center;
+            z-index: 20;
+        }
+        /* 核心内容容器：溢出可见，支持图谱扩展 */
+        .all {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+            padding: 15px 0;
+        }
+        /* 顶部内容区：保留原有样式 */
+        .dd1 {
+            flex: 0 0 40%;
+            width: 100%;
+            position: relative;
+            overflow: visible;
+            border-bottom: 1px solid #d9c3a8;
+            display: flex;
+            align-items: center;
+            min-height: 380px;
+            padding: 20px 0;
+        }
+        .parallax-layer { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
+        .background-layer {
+            z-index: 1;
+            background: url(./imgs/古画淡纹.png) no-repeat center;
+            background-size: cover;
+            opacity: 0.25;
+        }
+        .content-layer {
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 5%;
+            width: 100%;
+            height: 100%;
+        }
+        .text-content {
+            flex: 0 0 55%;
+            padding-right: 30px;
+            z-index: 3;
+        }
+        .text-content h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            color: #382b1e;
+            text-shadow: 0 0 3px rgba(56, 43, 30, 0.1);
+        }
+        .text-content p {
+            font-size: 1em;
+            color: #4a392a;
+            margin-bottom: 15px;
+            max-width: 550px;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.3s forwards;
+        }
+        @keyframes fadeIn { to { opacity: 0.9; } }
+        .image-content {
+            flex: 0 0 35%;
+            padding: 8px;
+            background: linear-gradient(135deg, #e6d9c2, #f8f4e9, #e6d9c2);
+            border: 1px solid #d9c3a8;
+            box-shadow: 0 0 8px rgba(150, 120, 80, 0.1);
+            z-index: 3;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-content img {
+            width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+            border: 6px solid #f8f4e9;
+            box-shadow: inset 0 0 5px rgba(56, 43, 30, 0.1);
+        }
+        /* 卷轴内芯：添加边框，作为图谱外层容器 */
+        .scroll-inner {
+            flex: 1;
+            border: 1px solid #d9c3a8;
+            padding: 30px 40px;
+            overflow: visible;
+            position: relative;
+            box-shadow: 0 0 10px rgba(150, 120, 80, 0.08);
+        }
+        /* 搜索区域：保留原有样式 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: fit-content;
+            margin: 0 auto 30px;
+            padding: 5px 18px;
+            background: linear-gradient(135deg, #e6d9c2, #f0e8d7, #e6d9c2);
+            border: 1px solid #d9c3a8;
+            box-shadow: 0 2px 5px rgba(150, 120, 80, 0.1);
+            border-radius: 2px;
+            z-index: 15;
+            position: relative;
+        }
+        #searchInput {
+            width: 350px;
+            height: 48px;
+            padding: 0 18px;
+            font-size: 17px;
+            border: 1px solid #d9c3a8;
+            border-radius: 0;
+            background: #fdfbfa;
+            color: #382b1e;
+            box-shadow: inset 0 1px 2px rgba(150, 120, 80, 0.1);
+            outline: none;
+        }
+        #searchInput:focus {
+            border-color: #c8aa85;
+            box-shadow: inset 0 0 3px rgba(200, 170, 133, 0.3);
+        }
+        #searchButton {
+            width: 110px;
+            height: 48px;
+            font-size: 17px;
+            border: 1px solid #c8aa85;
+            border-radius: 0;
+            background: linear-gradient(180deg, #6b523a, #5a4430);
+            color: #f8f4e9;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 2px;
+        }
+        #searchButton:hover {
+            background: linear-gradient(180deg, #5a4430, #4a392a);
+            box-shadow: 0 0 3px rgba(90, 68, 48, 0.3);
+        }
+        /* 图谱容器：透明化，依赖外层scroll-inner的边框，确保内容无裁剪 */
+        .graph-container {
+            width: 100%;
+            min-height: 550px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            position: relative;
+            overflow: visible;
+            z-index: 10;
+        }
+        /* 图谱SVG容器：尺寸自适应，支持节点完整显示 */
+        .graph-svg-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 550px;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .graph-svg-container svg {
+            width: 100%;
+            height: 100%;
+            min-height: 550px;
+            display: block;
+        }
+        /* 印章装饰：保留原有样式 */
+        .seal {
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: url(./imgs/印章淡色.png) no-repeat center;
+            background-size: contain;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 3;
+        }
+        /* 图谱元素：保留原有交互与样式 */
+        .node { cursor: pointer; z-index: 4; }
+        .node circle {
+            fill: #f8f4e9;
+            stroke: #c8aa85;
+            stroke-width: 1.5;
+            transition: all 0.3s;
+        }
+        .node:hover circle { fill: #f0e8d7; stroke: #b89a75; stroke-width: 2; }
+        .node image {
+            width: 32px;
+            height: 32px;
+            x: -16;
+            y: -16;
+            border: 1px solid #e6d9c2;
+            border-radius: 1px;
+            transition: all 0.3s;
+        }
+        .node:hover image { transform: scale(1.05); border-color: #c8aa85; }
+        .labels text {
+            fill: #382b1e;
+            font-size: 12px;
+            text-anchor: middle;
+            dy: -28;
+            opacity: 0.9;
+            z-index: 4;
+        }
+        .links line {
+            stroke: #c8aa85;
+            stroke-width: 1.2;
+            stroke-opacity: 0.6;
+            z-index: 3;
+        }
+        #arrowhead { fill: #c8aa85; }
+        #arrowhead path { d: "M-5,-4 L0,0 L-5,4"; }
+        .link-text {
+            fill: #4a392a;
+            font-size: 12px;
+            text-anchor: middle;
+            dy: -5;
+            background: rgba(248, 244, 233, 0.6);
+            padding: 1px 4px;
+            border-radius: 1px;
+            z-index: 4;
+        }
+        /* 粒子效果：保留原有动画 */
+        .particle {
+            position: absolute;
+            background: rgba(150, 180, 170, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0) scale(0.9); opacity: 0.1; }
+            50% { transform: translateY(-8px) scale(1.1); opacity: 0.2; }
+        }
+        /* 响应式适配：调整卷轴内芯与图谱容器尺寸 */
+        @media (max-width: 768px) {
+            .dd1 { flex: 0 0 45%; min-height: 320px; padding: 15px 0; }
+            .content-layer { flex-direction: column; text-align: center; padding: 20px 3%; }
+            .text-content { flex: 1; padding-right: 0; margin-bottom: 20px; }
+            .text-content h1 { font-size: 1.8em; }
+            .image-content { flex: 1; width: 80%; padding: 6px; min-height: 150px; }
+            .image-content img { max-height: 180px; }
+            .scroll-inner { padding: 20px 10px; }
+            #searchInput { width: 250px; height: 44px; font-size: 15px; }
+            #searchButton { width: 95px; height: 44px; font-size: 15px; }
+            .graph-container { min-height: 450px; }
+            .graph-svg-container { min-height: 450px; }
+            .graph-bg { padding: 10px; }
+            .seal { width: 40px; height: 40px; top: 10px; left: 15px; }
+            .node circle { r: 20; }
+            .node image { width: 28px; height: 28px; x: -14; y: -14; }
+            .labels text { font-size: 11px; dy: -25; }
+            .graph-svg-container svg { width: 100%; height: 100%; }
+        }
+        /* 藏品文物特效：保留原有样式与交互 */
+        .graph-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            padding: 20px;
+            pointer-events: auto;
+        }
+        .graph-bg .artifact {
+            position: absolute;
+            transition: opacity 0.5s ease-in-out;
+            z-index: 0;
+        }
+        .graph-bg .artifact-bg { opacity: 0.2; }
+        .graph-bg .artifact-color { opacity: 0; }
+        .graph-bg .sancai-bg { top: 32%; left: 12%; width: 14%; }
+        .graph-bg .sancai-color { top: 32%; left: 12%; width: 14%; }
+        .graph-bg .liujin-xunlu-bg { top: 18%; left: 8%; width: 12%; }
+        .graph-bg .liujin-xunlu-color { top: 18%; left: 8%; width: 12%; }
+        .graph-bg .qingci-bg { top: 12%; left: 32%; width: 13%; }
+        .graph-bg .qingci-color { top: 12%; left: 32%; width: 13%; }
+        .graph-bg .heiyou-bg { top: 22%; left: 52%; width: 11%; }
+        .graph-bg .heiyou-color { top: 22%; left: 52%; width: 11%; }
+        .graph-bg .duoyou-bg { top: 8%; right: 8%; width: 12%; }
+        .graph-bg .duoyou-color { top: 8%; right: 8%; width: 12%; }
+        .graph-bg .liujin-horse-bg { top: 48%; right: 12%; width: 14%; }
+        .graph-bg .liujin-horse-color { top: 48%; right: 12%; width: 14%; }
+        .graph-bg .wusi-bg { bottom: 15%; right: 32%; width: 12%; }
+        .graph-bg .wusi-color { bottom: 15%; right: 32%; width: 12%; }
+        .graph-bg .dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #a0522d;
+            border-radius: 50%;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+        }
+        .graph-bg .dot-sancai { top: 37%; left: 17%; }
+        .graph-bg .dot-liujin-xunlu { top: 23%; left: 13%; }
+        .graph-bg .dot-qingci { top: 17%; left: 37%; }
+        .graph-bg .dot-heiyou { top: 27%; left: 57%; }
+        .graph-bg .dot-duoyou { top: 13%; right: 13%; }
+        .graph-bg .dot-liujin-horse { top: 53%; right: 17%; }
+        .graph-bg .dot-wusi { bottom: 10%; right: 37%; }
+        .graph-bg .connector {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .graph-bg .center-content {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 0;
+        }
+        .graph-bg .total-title {
+            font-size: 18px;
+            color: #776e5d;
+            margin-bottom: 8px;
+        }
+        .graph-bg .total-count {
+            font-size: 42px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .graph-bg .more-btn {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: #a0522d;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            pointer-events: auto;
+        }
+        .graph-bg .more-btn:hover { background-color: #8b4513; }
+        .graph-bg .artifact-label {
+            position: absolute;
+            z-index: 0;
+            color: #776e5d;
+            font-size: 14px;
+            max-width: 120px;
+            line-height: 1.4;
+        }
+        .graph-bg .label-sancai { top: 44%; left: 11%; }
+        .graph-bg .label-liujin-xunlu { top: 14%; left: 6%; }
+        .graph-bg .label-qingci { top: 7%; left: 31%; }
+        .graph-bg .label-heiyou { top: 17%; left: 51%; }
+        .graph-bg .label-duoyou { top: 4%; right: 7%; }
+        .graph-bg .label-liujin-horse { top: 58%; right: 6%; }
+        .graph-bg .label-wusi { bottom: 5%; right: 31%; }
+        @media (max-width: 768px) {
+            .graph-bg .artifact { width: 12% !important; }
+            .graph-bg .total-count { font-size: 32px; }
+            .graph-bg .more-btn { padding: 8px 24px; font-size: 14px; }
+            .graph-bg .artifact-label { font-size: 12px; max-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+<div class="scroll-wrap">
+    <div class="scroll-bar scroll-top"></div>
+    <div id="momoland"></div>
+    <div class="all">
+        <div class="dd1">
+            <div class="parallax-layer background-layer"></div>
+            <div class="parallax-layer content-layer">
+                <div class="text-content">
+                    <h1>矿石图谱·溯源录</h1>
+                    <p>集山川之精，录矿石之属。此处可查询各类矿石的关联谱系，观其脉络、探其渊源，助你洞悉矿物世界的隐秘联系。</p>
+                    <p>输入矿石名称，即可展开其关联图谱，点击节点可查看详细档案，开启矿物探索之旅。</p>
+                </div>
+                <div class="image-content">
+                    <img src="./imgs/矿业脉络.jpg" alt="古画矿石">
+                </div>
+            </div>
+        </div>
+        <div class="scroll-inner">
+            <div class="seal"></div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="输入矿石名称（如：赤铁矿）">
+                <button id="searchButton">查询</button>
+            </div>
+            <div class="graph-container">
+                <!-- 藏品文物区域：保留原有结构与交互 -->
+                <div class="graph-bg">
+                    <img src="./image/png5_1.png" alt="三彩载乐骆驼俑（背景）" class="artifact artifact-bg sancai-bg">
+                    <img src="./image/png5_1a.png" alt="三彩载乐骆驼俑（彩色）" class="artifact artifact-color sancai-color">
+                    <img src="./image/png5_2.png" alt="鎏金鎏银铜竹节熏炉（背景）" class="artifact artifact-bg liujin-xunlu-bg">
+                    <img src="./image/png5_2a.png" alt="鎏金鎏银铜竹节熏炉（彩色）" class="artifact artifact-color liujin-xunlu-color">
+                    <img src="./image/png5_3.png" alt="青瓷提梁倒灌壶（背景）" class="artifact artifact-bg qingci-bg">
+                    <img src="./image/png5_3a.png" alt="青瓷提梁倒灌壶（彩色）" class="artifact artifact-color qingci-color">
+                    <img src="./image/png5_4.png" alt="黑釉'油滴'碗（背景）" class="artifact artifact-bg heiyou-bg">
+                    <img src="./image/png5_4a.png" alt="黑釉'油滴'碗（彩色）" class="artifact artifact-color heiyou-color">
+                    <img src="./image/png5_5.png" alt="多友鼎（背景）" class="artifact artifact-bg duoyou-bg">
+                    <img src="./image/png5_5a.png" alt="多友鼎（彩色）" class="artifact artifact-color duoyou-color">
+                    <img src="./image/png5_6.png" alt="鎏金舞马衔杯纹银壶（背景）" class="artifact artifact-bg liujin-horse-bg">
+                    <img src="./image/png5_6a.png" alt="鎏金舞马衔杯纹银壶（彩色）" class="artifact artifact-color liujin-horse-color">
+                    <img src="./image/png5_7.png" alt="五祀卫鼎（背景）" class="artifact artifact-bg wusi-bg">
+                    <img src="./image/png5_7a.png" alt="五祀卫鼎（彩色）" class="artifact artifact-color wusi-color">
+                    <div class="dot dot-sancai" data-name="三彩载乐骆驼俑"></div>
+                    <div class="dot dot-liujin-xunlu" data-name="鎏金鎏银铜竹节熏炉"></div>
+                    <div class="dot dot-qingci" data-name="青瓷提梁倒灌壶"></div>
+                    <div class="dot dot-heiyou" data-name="黑釉'油滴'碗"></div>
+                    <div class="dot dot-duoyou" data-name="多友鼎"></div>
+                    <div class="dot dot-liujin-horse" data-name="鎏金舞马衔杯纹银壶"></div>
+                    <div class="dot dot-wusi" data-name="五祀卫鼎"></div>
+                    <svg class="connector" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <div class="center-content">
+                        <div class="total-title">藏品总量</div>
+                        <div class="total-count">1717950 件</div>
+                        <a href="#" class="more-btn more1">更多藏品文物</a>
+                    </div>
+                    <div class="artifact-label label-sancai item">
+                        <div class="h">三彩载乐骆驼俑</div>
+                    </div>
+                    <div class="artifact-label label-liujin-xunlu item">
+                        <div class="h">鎏金鎏银铜竹节熏炉</div>
+                    </div>
+                    <div class="artifact-label label-qingci item">
+                        <div class="h">青瓷提梁倒灌壶</div>
+                    </div>
+                    <div class="artifact-label label-heiyou item">
+                        <div class="h">黑釉"油滴"碗</div>
+                    </div>
+                    <div class="artifact-label label-duoyou item">
+                        <div class="h">多友鼎</div>
+                    </div>
+                    <div class="artifact-label label-liujin-horse item">
+                        <div class="h">鎏金舞马衔杯纹银壶</div>
+                    </div>
+                    <div class="artifact-label label-wusi item">
+                        <div class="h">五祀卫鼎</div>
+                    </div>
+                </div>
+                <div class="graph-svg-container">
+                    <svg></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-bar scroll-bottom"></div>
+</div>
+<script>
+    $(document).ready(function() {
+        // 搜索按钮点击事件：触发图谱查询
+        $('#searchButton').click(function() {
+            const name = $('#searchInput').val();
+            if (name) fetchGraphData(name);
+            else alert('请输入矿石名称查询');
+        });
+        // 为节点补充图片路径（确保图片加载）
+        function NodeAppendImage(nodes) {
+            nodes.forEach(node => {
+                node.image = `imgs/${node.name}.jpg`;
+            });
+            return nodes;
+        }
+        // 从后端获取图谱数据（模拟接口，实际需替换为真实接口）
+        function fetchGraphData(name) {
+            $.get(`http://127.0.0.1:8080/getGraphData?name=${encodeURIComponent(name)}`, function(data) {
+                if (data && data.nodes && data.nodes.length > 0) {
+                    data.nodes = NodeAppendImage(data.nodes);
+                    renderGraph(data);
+                } else {
+                    alert('未找到该矿石的关联数据，请尝试其他名称');
+                }
+            }).fail(() => alert('请求失败，请检查服务器是否正常运行'));
+        }
+        // 渲染图谱：确保节点不被裁剪，支持拖拽交互
+        function renderGraph(data) {
+            const svgContainer = d3.select(".graph-svg-container");
+            const svg = svgContainer.select("svg");
+            // 基于容器动态计算SVG尺寸，确保内容充分显示
+            const containerWidth = svgContainer.node().clientWidth;
+            const containerHeight = svgContainer.node().clientHeight;
+            const svgWidth = containerWidth;
+            const svgHeight = containerHeight;
+            const centerX = svgWidth / 2;
+            const centerY = svgHeight / 2;
+
+            // 清空SVG内容，准备渲染新图谱
+            svg.selectAll("*").remove();
+
+            // 禁用滚轮缩放，仅保留图谱整体拖拽功能
+            const zoom = d3.zoom()
+                .scaleExtent([1, 1])
+                .filter(event => !event.type.includes('wheel'))
+                .on("zoom", (event) => {
+                    container.attr("transform", event.transform);
+                });
+            svg.call(zoom);
+
+            // 图谱主容器：初始定位到SVG中心
+            const container = svg.append("g")
+                .attr("class", "container")
+                .attr("transform", `translate(${centerX}, ${centerY})`);
+
+            // 分层创建（链接层、节点层、标签层）
+            container.append("g").attr("class", "links");
+            container.append("g").attr("class", "nodes");
+            container.append("g").attr("class", "labels");
+
+            // 力导向图配置：确保节点围绕中心布局且不重叠
+            const simulation = d3.forceSimulation()
+                .force("link", d3.forceLink().id(d => d.id).distance(150).strength(0.3))
+                .force("charge", d3.forceManyBody().strength(-600))
+                .force("x", d3.forceX(0).strength(0.1))
+                .force("y", d3.forceY(0).strength(0.1))
+                .force("collide", d3.forceCollide().radius(50).strength(0.7))
+                .velocityDecay(0.5)
+                .alphaDecay(0.01);
+
+            // 深拷贝节点数据（避免修改原数据）
+            let nodes = data.nodes.map(n => ({...n}));
+            let links = data.links;
+
+            // 定义箭头标记（用于链接指向）
+            const defs = svg.append("defs");
+            defs.append("marker")
+                .attr("id", "arrowhead")
+                .attr("viewBox", "-10 -10 20 20")
+                .attr("refX", 30)
+                .attr("refY", 0)
+                .attr("markerWidth", 6)
+                .attr("markerHeight", 6)
+                .attr("orient", "auto")
+                .append("path")
+                .attr("d", "M-5,-4 L0,0 L-5,4")
+                .attr("fill", "#c8aa85");
+
+            // 更新图谱视图
+            function update() {
+                // 渲染链接
+                const link = container.select(".links")
+                    .selectAll("line")
+                    .data(links, d => `${d.source.id}-${d.target.id}`);
+
+                // 移除旧链接（带过渡动画）
+                link.exit().transition().duration(300).attr("opacity", 0).remove();
+
+                // 添加新链接（带过渡动画）
+                const linkEnter = link.enter().append("line")
+                    .attr("stroke", "#c8aa85")
+                    .attr("stroke-width", 1.2)
+                    .attr("opacity", 0)
+                    .attr("marker-end", "url(#arrowhead)");
+
+                // 渲染节点组
+                const node = container.select(".nodes")
+                    .selectAll(".node")
+                    .data(nodes, d => d.id);
+
+                // 移除旧节点（带过渡动画）
+                node.exit().transition().duration(300).attr("opacity", 0).remove();
+
+                // 添加新节点（带过渡动画）
+                const nodeEnter = node.enter().append("g")
+                    .attr("class", "node")
+                    .attr("opacity", 0);
+
+                // 节点圆形背景（交互样式）
+                nodeEnter.append("circle")
+                    .attr("r", 22)
+                    .attr("fill", "#f8f4e9")
+                    .attr("stroke", "#c8aa85")
+                    .attr("stroke-width", 1.5);
+
+                // 节点图片 + 点击跳转详情页
+                nodeEnter.append("image")
+                    .attr("xlink:href", d => `imgs/${d.name}.jpg`)
+                    .attr("width", 36)
+                    .attr("height", 36)
+                    .attr("x", -18)
+                    .attr("y", -18)
+                    .on("error", function() {
+                        // 图片加载失败时显示默认图
+                        d3.select(this).attr("xlink:href", "imgs/矿石默认图.png");
+                    })
+                    .on("click", function(event, d) {
+                        event.stopPropagation();
+                        const targetHtml = `nodeDetails/${encodeURIComponent(d.name)}.html`;
+                        window.open(targetHtml, '_blank');
+                    });
+
+                // 渲染节点标签
+                const label = container.select(".labels")
+                    .selectAll("text")
+                    .data(nodes, d => d.id);
+
+                // 移除旧标签（带过渡动画）
+                label.exit().transition().duration(300).attr("opacity", 0).remove();
+
+                // 添加新标签（带过渡动画）
+                const labelEnter = label.enter().append("text")
+                    .attr("dy", -30)
+                    .attr("text-anchor", "middle")
+                    .attr("opacity", 0)
+                    .text(d => d.name);
+
+                // 渲染关系标签
+                const linkText = container.select(".links")
+                    .selectAll(".link-text")
+                    .data(links);
+
+                // 移除旧关系标签
+                linkText.exit().remove();
+
+                // 添加新关系标签
+                const linkTextEnter = linkText.enter().append("text")
+                    .attr("class", "link-text")
+                    .attr("text-anchor", "middle")
+                    .attr("dy", -5)
+                    .text(d => d.relation || "关联");
+
+                // 过渡动画：平滑显示新元素
+                const t = d3.transition().duration(800);
+                linkEnter.transition(t).attr("opacity", 0.6);
+                nodeEnter.transition(t).attr("opacity", 1);
+                labelEnter.transition(t).attr("opacity", 0.9);
+
+                // 节点拖拽交互：支持单个节点拖拽
+                nodeEnter.call(d3.drag()
+                    .on("start", dragstarted)
+                    .on("drag", dragged)
+                    .on("end", dragended));
+
+                // 绑定数据到力导向图并启动模拟
+                simulation.nodes(nodes).force("link").links(links);
+                simulation.on("tick", () => {
+                    // 更新链接位置
+                    container.selectAll(".links line")
+                        .attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+                        .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+
+                    // 更新节点位置
+                    container.selectAll(".node")
+                        .attr("transform", d => `translate(${d.x}, ${d.y})`);
+
+                    // 更新节点标签位置
+                    container.selectAll(".labels text")
+                        .attr("x", d => d.x).attr("y", d => d.y);
+
+                    // 更新关系标签位置
+                    container.selectAll(".link-text")
+                        .attr("x", d => (d.source.x + d.target.x) / 2)
+                        .attr("y", d => (d.source.y + d.target.y) / 2);
+                });
+            }
+
+            // 节点拖拽开始：锁定节点位置，增强力导向活跃度
+            function dragstarted(event, d) {
+                if (!event.active) simulation.alphaTarget(0.5).restart();
+                d.fx = d.x;
+                d.fy = d.y;
+            }
+
+            // 节点拖拽中：跟随鼠标更新位置
+            function dragged(event, d) {
+                d.fx = event.x;
+                d.fy = event.y;
+                simulation.alpha(0.5).restart();
+            }
+
+            // 节点拖拽结束：释放锁定，让节点回归力导向布局
+            function dragended(event, d) {
+                if (!event.active) simulation.alphaTarget(0);
+                // 延迟释放固定位置，使节点平滑回归
+                setTimeout(() => {
+                    d.fx = null;
+                    d.fy = null;
+                    simulation.alpha(0.3).restart();
+                }, 1000);
+            }
+
+            // 执行图谱更新
+            update();
+        }
+        // 藏品文物特效初始化：保留原有交互与视觉效果
+        function initGraphBackground() {
+            const container = document.querySelector('.graph-container');
+            const bgContainer = document.querySelector('.graph-bg');
+            const connectorSvg = bgContainer.querySelector('.connector');
+            // 定义红点连接顺序（藏品文物间的关联线）
+            const connectPairs = [
+                { start: 'dot-liujin-xunlu', end: 'dot-sancai' },
+                { start: 'dot-liujin-xunlu', end: 'dot-qingci' },
+                { start: 'dot-qingci', end: 'dot-heiyou' },
+                { start: 'dot-heiyou', end: 'dot-duoyou' },
+                { start: 'dot-duoyou', end: 'dot-liujin-horse' },
+                { start: 'dot-liujin-horse', end: 'dot-wusi' }
+            ];
+            // 计算红点相对容器的坐标（用于绘制关联线）
+            function getDotRelativePos(dotClass) {
+                const dot = bgContainer.querySelector(`.${dotClass}`);
+                const containerRect = container.getBoundingClientRect();
+                const dotRect = dot.getBoundingClientRect();
+                return {
+                    x: dotRect.left - containerRect.left + dotRect.width / 2,
+                    y: dotRect.top - containerRect.top + dotRect.height / 2
+                };
+            }
+            // 生成背景关联线（SVG路径）
+            function generateConnectPaths() {
+                if (!connectorSvg) return;
+                connectorSvg.innerHTML = '';
+                connectPairs.forEach(pair => {
+                    const startPos = getDotRelativePos(pair.start);
+                    const endPos = getDotRelativePos(pair.end);
+                    let d = '';
+                    // 根据不同藏品，绘制不同曲线
+                    switch(`${pair.start}-${pair.end}`) {
+                        case 'dot-liujin-xunlu-dot-sancai':
+                            d = `M${startPos.x},${startPos.y} C${startPos.x+30},${startPos.y+50} ${startPos.x+50},${startPos.y+110} ${endPos.x},${endPos.y}`;
+                            break;
+                        case 'dot-liujin-xunlu-dot-qingci':
+                            d = `M${startPos.x},${startPos.y} C${startPos.x+70},${startPos.y-40} ${startPos.x+150},${startPos.y-90} ${endPos.x},${endPos.y}`;
+                            break;
+                        case 'dot-qingci-dot-heiyou':
+                            d = `M${startPos.x},${startPos.y} C${startPos.x+80},${startPos.y+30} ${startPos.x+150},${startPos.y+70} ${endPos.x},${endPos.y}`;
+                            break;
+                        case 'dot-heiyou-dot-duoyou':
+                            d = `M${startPos.x},${startPos.y} C${startPos.x+50},${startPos.y-60} ${startPos.x+100},${startPos.y-110} ${endPos.x},${endPos.y}`;
+                            break;
+                        case 'dot-duoyou-dot-liujin-horse':
+                            d = `M${startPos.x},${startPos.y} C${startPos.x+30},${startPos.y+150} ${startPos.x+30},${startPos.y+270} ${endPos.x},${endPos.y}`;
+                            break;
+                        case 'dot-liujin-horse-dot-wusi':
+                            d = `M${startPos.x},${startPos.y} C${startPos.x-50},${startPos.y+50} ${startPos.x-100},${startPos.y+100} ${endPos.x},${endPos.y}`;
+                            break;
+                    }
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', d);
+                    path.setAttribute('stroke', '#a0522d');
+                    path.setAttribute('stroke-width', '1.5');
+                    path.setAttribute('stroke-dasharray', '6,4');
+                    path.setAttribute('fill', 'none');
+                    connectorSvg.appendChild(path);
+                });
+            }
+            // 文物hover显色交互（背景图与彩色图切换）
+            const bgArtifacts = bgContainer.querySelectorAll('.artifact-bg');
+            const colorArtifacts = bgContainer.querySelectorAll('.artifact-color');
+            bgArtifacts.forEach((bg, index) => {
+                bg.style.pointerEvents = 'auto';
+                colorArtifacts[index].style.pointerEvents = 'auto';
+                bg.addEventListener('mouseenter', () => {
+                    colorArtifacts[index].style.opacity = '1';
+                    bg.style.opacity = '0';
+                });
+                bg.addEventListener('mouseleave', () => {
+                    colorArtifacts[index].style.opacity = '0';
+                    bgArtifacts[index].style.opacity = '0.2';
+                });
+            });
+            colorArtifacts.forEach((color, index) => {
+                color.addEventListener('mouseenter', () => {
+                    color.style.opacity = '1';
+                    bgArtifacts[index].style.opacity = '0';
+                });
+                color.addEventListener('mouseleave', () => {
+                    color.style.opacity = '0';
+                    bgArtifacts[index].style.opacity = '0.2';
+                });
+            });
+            // 藏品名称hover变色交互
+            const items = bgContainer.querySelectorAll('.item');
+            items.forEach(item => {
+                item.style.pointerEvents = 'auto';
+                const itemName = item.querySelector('.h');
+                item.addEventListener('mouseenter', () => {
+                    itemName.style.color = '#8b5a2b';
+                });
+                item.addEventListener('mouseleave', () => {
+                    itemName.style.color = '#776e5d';
+                });
+            });
+            // 初始化关联线 + 窗口resize时重新计算
+            generateConnectPaths();
+            window.addEventListener('resize', generateConnectPaths);
+        }
+        // 初始化背景层（触发藏品文物特效）
+        initGraphBackground();
+    });
+    // 滚动与视差交互：保留原有动效逻辑
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('container');
+        let isScrolled = false, isAnimating = false, lastScrollTime = Date.now();
+        // 鼠标滚轮滚动交互
+        window.addEventListener('wheel', function(e) {
+            const now = Date.now();
+            if (now - lastScrollTime < 500 || isAnimating) return;
+            lastScrollTime = now;
+            if (e.deltaY > 0 && !isScrolled) {
+                isAnimating = true;
+                if (container) container.classList.add('slide-up');
+                isScrolled = true;
+                setTimeout(() => isAnimating = false, 600);
+            } else if (e.deltaY < 0 && isScrolled && container) {
+                isAnimating = true;
+                container.classList.remove('slide-up');
+                isScrolled = false;
+                setTimeout(() => isAnimating = false, 600);
+            }
+        });
+        // 触摸滚动交互
+        let touchStartY;
+        document.addEventListener('touchstart', e => touchStartY = e.touches[0].clientY);
+        document.addEventListener('touchmove', function(e) {
+            if (isAnimating || !container) return;
+            const touchEndY = e.touches[0].clientY;
+            const deltaY = touchStartY - touchEndY;
+            if (deltaY > 50 && !isScrolled) {
+                isAnimating = true;
+                container.classList.add('slide-up');
+                isScrolled = true;
+                setTimeout(() => isAnimating = false, 600);
+            } else if (deltaY < -50 && isScrolled) {
+                isAnimating = true;
+                container.classList.remove('slide-up');
+                isScrolled = false;
+                setTimeout(() => isAnimating = false, 600);
+            }
+        });
+        // 装饰粒子（顶部区域动态粒子）
+        const dd1 = document.querySelector('.dd1');
+        const particles = document.getElementById('particles') || document.createElement('div');
+        particles.id = 'particles';
+        dd1.appendChild(particles);
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 4 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.opacity = Math.random() * 0.4;
+            particles.appendChild(particle);
+        }
+        // 视差滚动（内容随滚动偏移）
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * 0.5;
+            const textContent = document.querySelector('.text-content');
+            const imageContent = document.querySelector('.image-content');
+            if (textContent) textContent.style.transform = `translateY(${rate * 0.5}px)`;
+            if (imageContent) imageContent.style.transform = `translateY(${rate * 0.3}px)`;
+        });
+        // 鼠标移动视差（顶部内容随鼠标偏移）
+        dd1.addEventListener('mousemove', function(e) {
+            const rect = dd1.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            const xPercent = (mouseX / rect.width - 0.5) * 2;
+            const yPercent = (mouseY / rect.height - 0.5) * 2;
+            const textContent = document.querySelector('.text-content');
+            const imageContent = document.querySelector('.image-content');
+            if (textContent) textContent.style.transform = `translate(${xPercent * 15}px, ${yPercent * 15}px)`;
+            if (imageContent) imageContent.style.transform = `translate(${xPercent * -15}px, ${yPercent * -15}px)`;
+            document.querySelectorAll('.particle').forEach(particle => {
+                const speed = Math.random() * 1.5 + 0.5;
+                particle.style.transform = `translate(${xPercent * speed * 30}px, ${yPercent * speed * 30}px)`;
+            });
+        });
+        // 鼠标离开时重置视差
+        dd1.addEventListener('mouseleave', function() {
+            const textContent = document.querySelector('.text-content');
+            const imageContent = document.querySelector('.image-content');
+            if (textContent) textContent.style.transform = 'translate(0, 0)';
+            if (imageContent) imageContent.style.transform = 'translate(0, 0)';
+            document.querySelectorAll('.particle').forEach(particle => {
+                particle.style.transform = 'translate(0, 0)';
+            });
+        });
+    });
+</script>
+</body>
+</html>

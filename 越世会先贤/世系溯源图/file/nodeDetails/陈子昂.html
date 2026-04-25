@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>陈子昂 - 唐诗革新先驱</title>
+    <link rel="icon" type="image/png" href="../wp-content/themes/how-to-time-travel/library/images/favicons/favicon-48x48.png" sizes="48x48">
+
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'>
+    <meta name="description" content="陈子昂，字伯玉，唐代文学家、诗人，唐诗革新先驱，初唐文坛领袖，倡导汉魏风骨，扭转齐梁浮艳诗风。">
+
+    <link rel='stylesheet' id='wp-block-library-css' href='../wp-includes/css/dist/block-library/style.min.css' media='all'>
+    <link rel='stylesheet' id='bones-stylesheet-css' href='../wp-content/themes/how-to-time-travel/library/css/style.css' media='all'>
+    <link rel='stylesheet' id='jquery-ui-stylesheet-css' href='../ui/1.12.1/jquery-ui.css' media='all'>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'STKaiti', 'KaiTi', '楷体', 'Microsoft YaHei', '微软雅黑', serif;
+            background:
+                    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='paper' patternUnits='userSpaceOnUse' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23F5F1E8'/%3E%3Cpath d='M0 0h100v100H0z' fill='none' stroke='%23E8DCC0' stroke-width='0.5' opacity='0.3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23paper)'/%3E%3C/svg%3E"),
+                    linear-gradient(135deg,
+                    rgba(245, 241, 232, 0.95) 0%,
+                    rgba(232, 220, 192, 0.9) 20%,
+                    rgba(212, 196, 168, 0.85) 40%,
+                    rgba(184, 160, 130, 0.8) 60%,
+                    rgba(160, 130, 100, 0.75) 80%,
+                    rgba(139, 115, 85, 0.7) 100%);
+            background-size: 100px 100px, 200% 200%;
+            animation: gradientShift 10s ease-in-out infinite;
+            background-attachment: fixed;
+            color: #2C2C2C;
+            line-height: 1.8;
+            min-height: 100vh;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+            50% { text-shadow: 2px 2px 4px rgba(0,0,0,0.2), 0 0 20px rgba(205,133,63,0.5); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .navbar {
+            background: rgba(255, 248, 220, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(139, 115, 85, 0.2);
+            border-bottom: 2px solid rgba(184, 160, 130, 0.3);
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8B4513;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: 500;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #A0522D;
+            background: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.3);
+        }
+
+        .main-container {
+            margin-top: 0;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 0.5rem 0;
+            background: rgba(255, 248, 220, 0.8);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            margin-top: calc(2rem + 50px);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.2);
+            position: relative;
+            animation: slideInUp 1.5s ease-out 1s both;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0px;
+            top: calc(50% + 45px);
+            transform: translateY(-50%);
+            width: 400px;
+            height: 300px;
+            background: url("素材/812b6fa0-a2d1-4de4-96c7-a814b409e6e6.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255,182,193,0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255,218,185,0.1) 0%, transparent 50%);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .hero .bird-decoration {
+            content: '';
+            position: absolute;
+            left: calc(5px + 400px - 50px + 500px + 200px - 100px - 50px - 100px + 40px + 10px + 2px + 5px);
+            top: calc(50% + 135px - 75px - 300px - 50px - 40px - 10px - 5px - 3px + 80px);
+            width: 300px;
+            height: 200px;
+            background: url("素材/5ec64528-8efb-4611-b0fc-44a79e5e74a4.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.9;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #A0522D;
+            margin-bottom: 0.5rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .period {
+            font-size: 1.2rem;
+            color: #8B4513;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-container {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            transform: translateY(40px);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(184, 160, 130, 0.5);
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.3);
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #8B4513;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar:hover {
+            box-shadow: 0 12px 40px rgba(139, 115, 85, 0.4);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: none;
+        }
+
+        .avatar.has-image {
+            background: none;
+        }
+
+        .avatar.has-image .default-text {
+            display: none;
+        }
+
+        .avatar.has-image img {
+            display: block;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #CD853F, #DAA520, #CD853F);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: slideInUp 1.5s ease-out 1.5s both;
+        }
+
+        .info-section {
+            background: rgba(255, 248, 220, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideInLeft 1.5s ease-out 2s both;
+            position: relative;
+        }
+
+        .info-section::after {
+            content: '';
+            position: absolute;
+            right: 6px;
+            top: calc(50% - 447px - 35px);
+            transform: translateY(-50%);
+            width: 200px;
+            height: 150px;
+            background: url("素材/d0a2f268-7cb4-4ab9-ab60-49a1b62e2813.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #8B4513;
+            margin-bottom: 1.5rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            border-bottom: 3px solid #CD853F;
+            padding-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.6);
+            border-radius: 10px;
+            border-left: 4px solid #CD853F;
+            border: 1px solid rgba(184, 160, 130, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.3);
+        }
+
+        .info-decoration {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .info-decoration img {
+            width: 400px;
+            height: auto;
+            border-radius: 10px;
+            opacity: 0.9;
+            transform: translate(-70px, 60px);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #CD853F;
+        }
+
+        .info-content h3 {
+            font-size: 1.1rem;
+            color: #8B4513;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+        }
+
+        .info-content p {
+            color: #A0522D;
+            font-size: 0.95rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+        }
+
+        .biography-section {
+            background: rgba(255, 248, 220, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideInRight 1.5s ease-out 2.2s both;
+            position: relative;
+        }
+
+        .biography-decoration {
+            text-align: center;
+            margin-top: 1.5rem;
+            margin-left: 250px;
+        }
+
+        .biography-decoration img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            opacity: 0.9;
+        }
+
+        .biography-content {
+            color: #A0522D;
+            line-height: 1.8;
+            font-size: 1rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+        }
+
+        .biography-content h3 {
+            color: #8B4513;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            border-left: 3px solid #CD853F;
+            padding-left: 1rem;
+        }
+
+        .biography-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .poems-section {
+            background: rgba(255, 248, 220, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 3rem;
+            animation: slideInUp 1.5s ease-out 2.5s both;
+            position: relative;
+        }
+
+        .poems-decoration {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: calc(2rem + 700px);
+        }
+
+        .poems-decoration img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            opacity: 0.9;
+            vertical-align: middle;
+            transform: translateY(-25px);
+        }
+
+        .poems-section .section-title {
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: 1.5rem;
+        }
+
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .poem-card {
+            background: rgba(255,255,255,0.7);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #CD853F;
+            border: 1px solid rgba(184, 160, 130, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .poem-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 10% 10%, rgba(255,182,193,0.05) 0%, transparent 50%),
+            radial-gradient(circle at 90% 90%, rgba(255,218,185,0.05) 0%, transparent 50%);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .poem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(139, 115, 85, 0.3);
+        }
+
+        .poem-title {
+            font-size: 1.2rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .poem-text {
+            color: #A0522D;
+            line-height: 1.8;
+            font-size: 1rem;
+            text-align: center;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer {
+            background: rgba(255, 248, 220, 0.8);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            color: #8B4513;
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.2);
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            animation: slideInUp 1.5s ease-out 3s both;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { padding: 0 1rem; }
+            .nav-links { display: none; }
+            .main-container { padding: 1rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .content-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .poems-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .section-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">陈子昂传世</div>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#biography">生平</a></li>
+            <li><a href="#poems">诗作</a></li>
+            <li><a href="#achievements">成就</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="main-container">
+    <section class="hero" id="home">
+        <div class="bird-decoration"></div>
+        <div class="avatar-container">
+            <div class="avatar" id="avatar">
+                <span class="default-text">陈</span>
+                <img id="avatarImage" src="" alt="陈子昂头像">
+            </div>
+        </div>
+        <h1>陈子昂</h1>
+        <p class="subtitle">字伯玉，世称陈拾遗</p>
+        <p class="period">唐代（659年-700年）</p>
+    </section>
+
+    <div class="content-grid">
+        <section class="info-section">
+            <h2 class="section-title">基本信息</h2>
+
+            <div class="info-item">
+                <div class="info-icon">📜</div>
+                <div class="info-content">
+                    <h3>字号</h3>
+                    <p>字伯玉，官至右拾遗，世称陈拾遗</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🏛️</div>
+                <div class="info-content">
+                    <h3>朝代</h3>
+                    <p>初唐时期，唐诗革新的先驱人物</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📅</div>
+                <div class="info-content">
+                    <h3>生卒年</h3>
+                    <p>公元659年 — 公元700年，享年41岁</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <h3>籍贯</h3>
+                    <p>梓州射洪（今四川省射洪市）</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">👑</div>
+                <div class="info-content">
+                    <h3>地位</h3>
+                    <p>初唐文坛领袖，唐诗革新旗手，倡导汉魏风骨</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📚</div>
+                <div class="info-content">
+                    <h3>代表作品</h3>
+                    <p>《登幽州台歌》《感遇诗》《蓟丘览古赠卢居士藏用》</p>
+                </div>
+            </div>
+            <div class="info-decoration">
+                <img src="素材/df6c5d36-4d6f-483d-9e1d-deef723528c0.jpg" alt="山水装饰">
+            </div>
+        </section>
+
+        <section class="biography-section" id="biography">
+            <h2 class="section-title">生平简介</h2>
+            <div class="biography-content">
+                <h3>人物生平</h3>
+                <p>陈子昂出身富豪之家，少年任侠，成年后折节读书，立志报国。二十四岁举进士，因上书论政得到武则天赏识，授麟台正字，后迁右拾遗。他直言敢谏，力陈时弊，曾两度从军边塞，亲赴西北、东北前线。</p>
+
+                <h3>文学革新</h3>
+                <p>陈子昂是唐代文学革命的先驱，猛烈批判齐梁以来“彩丽竞繁，兴寄都绝”的浮艳诗风，大力提倡**汉魏风骨、风雅兴寄**，主张诗歌要有刚健骨气与现实关怀。他的创作一扫绮靡习气，风格苍凉激越、意境雄浑，为盛唐诗歌开辟了道路。</p>
+
+                <h3>人生结局</h3>
+                <p>陈子昂仕途坎坷，屡遭贬斥，后辞官归乡，被县令段简构陷，冤死狱中，年仅四十一岁。他虽生命短暂，却以思想与创作深刻影响了李白、杜甫、韩愈、白居易等后世大家，被誉为**唐诗之祖**。</p>
+            </div>
+            <div class="biography-decoration">
+                <img src="素材/bc44f825-c41c-4500-a4a2-75644d18268a.jpg" alt="仙鹤装饰">
+            </div>
+        </section>
+    </div>
+
+    <section class="poems-section" id="poems">
+        <h2 class="section-title">代表诗作</h2>
+        <div class="poems-decoration">
+            <img src="素材/832897bd-14dd-45fb-ba15-c4559ba19406.jpg" alt="祥云装饰">
+        </div>
+        <div class="poems-grid">
+            <div class="poem-card">
+                <h3 class="poem-title">《登幽州台歌》（千古绝唱）</h3>
+                <p class="poem-text">
+                    前不见古人，后不见来者。<br>
+                    念天地之悠悠，独怆然而涕下！
+                </p>
+            </div>
+
+            <div class="poem-card">
+                <h3 class="poem-title">《感遇·其二》</h3>
+                <p class="poem-text">
+                    兰若生春夏，芊蔚何青青。<br>
+                    幽独空林色，朱蕤冒紫茎。<br>
+                    迟迟白日晚，袅袅秋风生。<br>
+                    岁华尽摇落，芳意竟何成！
+                </p>
+            </div>
+
+            <div class="poem-card">
+                <h3 class="poem-title">《送魏大从军》</h3>
+                <p class="poem-text">
+                    匈奴犹未灭，魏绛复从戎。<br>
+                    怅别三河道，言追六郡雄。<br>
+                    雁山横代北，狐塞接云中。<br>
+                    勿使燕然上，惟留汉将功。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2024 陈子昂传世 - 传承千年诗韵，弘扬中华文化</p>
+    </footer>
+</div>
+
+<script src="../wp-includes/js/jquery/jquery.min.js"></script>
+<script src="../ui/1.12.1/jquery-ui.min.js"></script>
+
+<script>
+    function setAvatar(imagePath) {
+        const avatar = document.getElementById('avatar');
+        const avatarImage = document.getElementById('avatarImage');
+
+        if (imagePath) {
+            avatarImage.src = imagePath;
+            avatar.classList.add('has-image');
+        } else {
+            avatarImage.src = '';
+            avatar.classList.remove('has-image');
+        }
+    }
+
+    function initAvatar() {
+        const avatarData = localStorage.getItem('avatarData');
+        if (avatarData) {
+            setAvatar(avatarData);
+        } else {
+            setAvatar('../imgs/陈子昂.jpg');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initAvatar();
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

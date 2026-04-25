@@ -1,0 +1,43 @@
+server:
+  port: 7000
+
+spring:
+  application:
+    name: ljw
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ljw
+    username: root
+    password: root
+#    Q_9fV_a.QVGmwNY
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  web:
+    resources:
+      static-locations: classpath:/static/, file:${upload.dir}
+
+mybatis:
+  configuration:
+    mapUnderscoreToCamelCase: true
+
+upload:
+  dir: ${user.dir}${file.separator}uploads${file.separator}  # 文件存储目录（自动创建）
+
+
+# JWT配置
+jwt:
+  secret: mySecretKeyNeedToBeLongEnoughToPassSecurityCheck12345
+  expiration: 86400000  # 24小时
+
+page helper:
+  helper-dialect: mysql    # 数据库方言
+  reasonable: true         # 分页合理化
+  support-methods-arguments: true # 支持接口参数

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>先贤略传录</title>
+    <link rel="stylesheet" href="./先贤略传录.css">
+</head>
+<body class="loading">
+<div class="crane-decoration">
+    <div class="crane-left"></div>
+    <div class="crane-right"></div>
+</div>
+
+<div class="scene">
+    <div class="mountain-layer layer-back"></div>
+    <div class="mountain-layer layer-mid"></div>
+    <div class="mountain-layer layer-front"></div>
+    <div class="mist mist-back"></div>
+    <div class="mist mist-front"></div>
+    <svg class="cranes" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet"></svg>
+</div>
+
+<div class="main-container">
+    <nav class="navbar">
+        <a href="#" class="nav-brand">先贤略传录</a>
+        <div class="nav-menu">
+            <ul class="nav-menu">
+                <li><a href="#profile" class="active">先贤列表</a></li>
+                <li><a href="#poems">诗作展示</a></li>
+                <li><a href="#timeline">生平年表</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" class="search-box" placeholder="搜索先贤（姓名/简介）" id="searchInput">
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section fade-in-up">
+        <div class="hero-avatar-container">
+            <div class="hero-cloud-decoration"></div>
+            <div class="hero-cloud-decoration-left"></div>
+            <div class="hero-cloud-decoration-bottom"></div>
+            <div class="hero-water-decoration"></div>
+            <div class="hero-crane-decoration"></div>
+            <div class="hero-crane-decoration-second"></div>
+            <div class="hero-flower-decoration"></div>
+            <div class="hero-decoration"></div>
+            <div class="hero-avatar">
+                <span class="default-text">贤</span>
+            </div>
+        </div>
+        <h1 class="hero-title">先贤略传录</h1>
+        <p class="hero-subtitle">汇集古代先贤生平与诗作</p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span id="statTotalPoets" class="stat-number">0</span>
+                <span class="stat-label">作品数量</span>
+            </div>
+            <div class="stat-item">
+                <span id="statPoemsCount" class="stat-number">0</span>
+                <span class="stat-label">享年岁数</span>
+            </div>
+            <div class="stat-item">
+                <span id="statLivesCount" class="stat-number">0</span>
+                <span class="stat-label">生卒年份</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="content-grid">
+        <div class="content-card fade-in-up" id="profile">
+            <h2 class="card-title">个人资料</h2>
+            <div id="loading" class="loading" style="display:none;">正在加载先贤数据，请稍候...</div>
+            <div id="emptyTip" class="empty-tip" style="display:none;">未找到对应诗人，请换个关键词</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">姓名</div>
+                    <div id="profileName" class="info-value">李白</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">字/号</div>
+                    <div id="profileShortName" class="info-value">太白</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">生卒年</div>
+                    <div id="profileBirthdeath" class="info-value">701-762</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">出生地</div>
+                    <div id="profileBirthPlace" class="info-value">未知</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">尊称</div>
+                    <div id="profileHonorific" class="info-value">诗仙</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">作品数量</div>
+                    <div id="profileWorksCount" class="info-value">未知</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card fade-in-up" id="introCard">
+            <h2 class="card-title">人物简介</h2>
+            <h3 id="introTitle" style="color: var(--primary-color); margin-bottom: 25px; font-size: 1.4em; font-weight: 600;">盛唐浪漫主义诗人</h3>
+            <p id="introText" style="color: var(--text-primary); line-height: 1.8; font-size: 1.1em; font-weight: 500; padding-left: 20px;">
+                李白（701年－762年），字太白，号青莲居士，又号“谪仙人”，是唐代伟大的浪漫主义诗人。
+            </p>
+            <div class="landscape-decoration"></div>
+        </div>
+    </div>
+
+    <div class="content-card fade-in-up" id="poems">
+        <h2 class="card-title">诗作展示</h2>
+        <div id="poemsContainer" class="poems-horizontal-container"></div>
+    </div>
+
+    <div class="content-card fade-in-up" id="timeline">
+        <h2 class="card-title">生平年表</h2>
+        <div class="timeline-horizontal">
+            <div class="timeline-progress"></div>
+            <div id="timelineContainer" class="timeline-milestones"></div>
+        </div>
+    </div>
+</div>
+
+<script src="./先贤略传录.js"></script>
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>张说 - 燕许大手笔</title>
+    <link rel="icon" type="image/png" href="../wp-content/themes/how-to-time-travel/library/images/favicons/favicon-48x48.png" sizes="48x48">
+
+    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'>
+    <meta name="description" content="张说，字道济，一字说之，唐代著名政治家、文学家，被尊为'燕许大手笔'，其文风典重，对盛唐文学发展影响深远。">
+
+    <link rel='stylesheet' id='wp-block-library-css' href='../wp-includes/css/dist/block-library/style.min.css' media='all'>
+    <link rel='stylesheet' id='bones-stylesheet-css' href='../wp-content/themes/how-to-time-travel/library/css/style.css' media='all'>
+    <link rel='stylesheet' id='jquery-ui-stylesheet-css' href='../ui/1.12.1/themes/base/jquery-ui.css' media='all'>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'STKaiti', 'KaiTi', '楷体', 'Microsoft YaHei', '微软雅黑', serif;
+            background:
+                /* 宣纸纹理背景 */
+                    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='paper' patternUnits='userSpaceOnUse' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23F5F1E8'/%3E%3Cpath d='M0 0h100v100H0z' fill='none' stroke='%23E8DCC0' stroke-width='0.5' opacity='0.3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23paper)'/%3E%3C/svg%3E"),
+                        /* 古风渐变背景 */
+                    linear-gradient(135deg,
+                    rgba(245, 241, 232, 0.95) 0%,
+                    rgba(232, 220, 192, 0.9) 20%,
+                    rgba(212, 196, 168, 0.85) 40%,
+                    rgba(184, 160, 130, 0.8) 60%,
+                    rgba(160, 130, 100, 0.75) 80%,
+                    rgba(139, 115, 85, 0.7) 100%);
+            background-size: 100px 100px, 200% 200%;
+            animation: gradientShift 10s ease-in-out infinite;
+            background-attachment: fixed;
+            color: #2C2C2C;
+            line-height: 1.8;
+            min-height: 100vh;
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        /* 页面加载动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 滚动动画 */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 文字闪烁效果 */
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2), 0 0 20px rgba(205, 133, 63, 0.5);
+            }
+        }
+
+        /* 浮动动画 */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 旋转动画 */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 脉冲动画 */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* 波浪动画 */
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(5deg);
+            }
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+
+        /* 闪烁动画 */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* 打字机效果 */
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        /* 渐变背景动画 */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(255, 248, 220, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(139, 115, 85, 0.2);
+            border-bottom: 2px solid rgba(184, 160, 130, 0.3);
+            animation: slideInUp 1s ease-out 0.5s both;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8B4513;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: 500;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #A0522D;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 115, 85, 0.3);
+        }
+
+        /* 主要内容区域 */
+        .main-container {
+            margin-top: 0;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding: 0.5rem 0;
+            background: rgba(255, 248, 220, 0.8);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            margin-top: calc(2rem + 50px);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.2);
+            position: relative;
+            animation: slideInUp 1.5s ease-out 1s both;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0px;
+            top: calc(50% + 45px);
+            transform: translateY(-50%);
+            width: 400px;
+            height: 300px;
+            background: url("素材/812b6fa0-a2d1-4de4-96c7-a814b409e6e6.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(255, 218, 185, 0.1) 0%, transparent 50%);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .hero .bird-decoration {
+            content: '';
+            position: absolute;
+            left: calc(5px + 400px - 50px + 500px + 200px - 100px - 50px - 100px + 40px + 10px + 2px + 5px);
+            top: calc(50% + 135px - 75px - 300px - 50px - 40px - 10px - 5px - 3px + 80px);
+            width: 300px;
+            height: 200px;
+            background: url("素材/5ec64528-8efb-4611-b0fc-44a79e5e74a4.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.9;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #A0522D;
+            margin-bottom: 0.5rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero .period {
+            font-size: 1.2rem;
+            color: #8B4513;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 头像样式 */
+        .avatar-container {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            transform: translateY(40px);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(184, 160, 130, 0.5);
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.3);
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #8B4513;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar:hover {
+            box-shadow: 0 12px 40px rgba(139, 115, 85, 0.4);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: none;
+        }
+
+        .avatar.has-image {
+            background: none;
+        }
+
+        .avatar.has-image .default-text {
+            display: none;
+        }
+
+        .avatar.has-image img {
+            display: block;
+        }
+
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #CD853F, #DAA520, #CD853F);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* 内容网格布局 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: slideInUp 1.5s ease-out 1.5s both;
+        }
+
+        /* 左侧信息卡片 */
+        .info-section {
+            background: rgba(255, 248, 220, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideInLeft 1.5s ease-out 2s both;
+            position: relative;
+        }
+
+        .info-section::after {
+            content: '';
+            position: absolute;
+            right: 6px;
+            top: calc(50% - 447px - 35px);
+            transform: translateY(-50%);
+            width: 200px;
+            height: 150px;
+            background: url("素材/d0a2f268-7cb4-4ab9-ab60-49a1b62e2813.png") no-repeat center;
+            background-size: contain;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #8B4513;
+            margin-bottom: 1.5rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            border-bottom: 3px solid #CD853F;
+            padding-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+            border-left: 4px solid #CD853F;
+            border: 1px solid rgba(184, 160, 130, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(139, 115, 85, 0.3);
+        }
+
+        .info-decoration {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .info-decoration img {
+            width: 400px;
+            height: auto;
+            border-radius: 10px;
+            opacity: 0.9;
+            transform: translate(-70px, 60px);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #CD853F;
+        }
+
+        .info-content h3 {
+            font-size: 1.1rem;
+            color: #8B4513;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+        }
+
+        .info-content p {
+            color: #A0522D;
+            font-size: 0.95rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+        }
+
+        /* 右侧生平简介 */
+        .biography-section {
+            background: rgba(255, 248, 220, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideInRight 1.5s ease-out 2.2s both;
+            position: relative;
+        }
+
+        .biography-decoration {
+            text-align: center;
+            margin-top: 1.5rem;
+            margin-left: 250px;
+        }
+
+        .biography-decoration img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            opacity: 0.9;
+        }
+
+        .biography-content {
+            color: #A0522D;
+            line-height: 1.8;
+            font-size: 1rem;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+        }
+
+        .biography-content h3 {
+            color: #8B4513;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            border-left: 3px solid #CD853F;
+            padding-left: 1rem;
+        }
+
+        .biography-content h3:first-child {
+            margin-top: 0;
+        }
+
+        /* 诗歌展示区域 */
+        .poems-section {
+            background: rgba(255, 248, 220, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.2);
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            backdrop-filter: blur(10px);
+            margin-bottom: 3rem;
+            animation: slideInUp 1.5s ease-out 2.5s both;
+            position: relative;
+        }
+
+        .poems-decoration {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: calc(2rem + 700px);
+        }
+
+        .poems-decoration img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            opacity: 0.9;
+            vertical-align: middle;
+            transform: translateY(-25px);
+        }
+
+        .poems-section .section-title {
+            display: inline-block;
+            vertical-align: middle;
+            margin-bottom: 1.5rem;
+        }
+
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .poem-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid #CD853F;
+            border: 1px solid rgba(184, 160, 130, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .poem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 10% 10%, rgba(255, 182, 193, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 90% 90%, rgba(255, 218, 185, 0.05) 0%, transparent 50%);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .poem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(139, 115, 85, 0.3);
+        }
+
+        .poem-title {
+            font-size: 1.2rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .poem-text {
+            color: #A0522D;
+            line-height: 1.8;
+            font-size: 1rem;
+            text-align: center;
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: rgba(255, 248, 220, 0.8);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            color: #8B4513;
+            border: 2px solid rgba(184, 160, 130, 0.3);
+            box-shadow: 0 8px 32px rgba(139, 115, 85, 0.2);
+            font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+            animation: slideInUp 1.5s ease-out 3s both;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .poems-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">张说传世</div>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#biography">生平</a></li>
+            <li><a href="#poems">诗作</a></li>
+            <li><a href="#achievements">成就</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 主要内容 -->
+<div class="main-container">
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="bird-decoration"></div>
+        <div class="avatar-container">
+            <div class="avatar" id="avatar">
+                <span class="default-text">张</span>
+                <img id="avatarImage" src="" alt="张说头像">
+            </div>
+        </div>
+        <h1>张说</h1>
+        <p class="subtitle">字道济，一字说之</p>
+        <p class="period">唐代（667年-730年）</p>
+    </section>
+
+    <!-- 内容网格 -->
+    <div class="content-grid">
+        <!-- 左侧：基本信息 -->
+        <section class="info-section">
+            <h2 class="section-title">基本信息</h2>
+
+            <div class="info-item">
+                <div class="info-icon">📜</div>
+                <div class="info-content">
+                    <h3>字号</h3>
+                    <p>字道济，一字说之，封燕国公，世称"张燕公"</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🏛️</div>
+                <div class="info-content">
+                    <h3>朝代</h3>
+                    <p>唐代（618年-907年），主要活跃于武周、玄宗时期</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📅</div>
+                <div class="info-content">
+                    <h3>生卒年</h3>
+                    <p>公元667年（唐高宗乾封二年）- 公元730年（唐玄宗开元十八年），享年63岁</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <h3>籍贯</h3>
+                    <p>范阳方城（今河北固安县）人，后徙居洛阳</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">👑</div>
+                <div class="info-content">
+                    <h3>称号</h3>
+                    <p>与苏颋并称"燕许大手笔"，为盛唐文风奠基者</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📚</div>
+                <div class="info-content">
+                    <h3>代表作品</h3>
+                    <p>《邺都引》《幽州夜饮》《蜀道后期》《送梁六自洞庭山作》等</p>
+                </div>
+            </div>
+            <div class="info-decoration">
+                <img src="素材/df6c5d36-4d6f-483d-9e1d-deef723528c0.jpg" alt="海浪装饰">
+            </div>
+        </section>
+
+        <!-- 右侧：生平简介 -->
+        <section class="biography-section" id="biography">
+            <h2 class="section-title">生平简介</h2>
+            <div class="biography-content">
+                <h3>早年经历</h3>
+                <p>张说出身官宦之家，自幼聪慧过人，弱冠之年登进士第，策论出众，授太子校书。武周时期，因直言敢谏闻名，曾忤逆武则天宠臣张易之，被贬钦州。唐中宗复位后召回，累迁黄门侍郎，参与中枢决策。</p>
+
+                <h3>文学成就</h3>
+                <p>张说为文俊丽，思致清远，尤长于碑文、墓志之作，其文风摆脱六朝浮靡，趋于典重宏丽，开创盛唐文学新风。他执掌文坛数十年，提拔张九龄、贺知章等才俊，对盛唐诗歌和散文发展起到承前启后的关键作用，与苏颋并称"燕许大手笔"。</p>
+
+                <h3>历史背景</h3>
+                <p>张说历仕武周、中宗、睿宗、玄宗四朝，玄宗朝官至中书令，封燕国公，出将入相，兼具文韬武略。他曾总领集贤院事，主持修撰《三教珠英》，又曾督兵击败突厥叛将，兼修国史，其人生轨迹见证了盛唐崛起的关键阶段，诗文多反映开元盛世的气象与情怀。</p>
+            </div>
+            <div class="biography-decoration">
+                <img src="素材/bc44f825-c41c-4500-a4a2-75644d18268a.jpg" alt="仙鹤装饰">
+            </div>
+        </section>
+    </div>
+
+    <!-- 诗歌展示区域 -->
+    <section class="poems-section" id="poems">
+        <h2 class="section-title">代表诗作</h2>
+        <div class="poems-decoration">
+            <img src="素材/832897bd-14dd-45fb-ba15-c4559ba19406.jpg" alt="祥云装饰">
+        </div>
+        <div class="poems-grid">
+            <div class="poem-card">
+                <h3 class="poem-title">《邺都引》（怀古名篇）</h3>
+                <p class="poem-text">
+                    君不见魏武草创争天禄，群雄睚眦相驰逐。<br>
+                    昼携壮士破坚阵，夜接词人赋华屋。<br>
+                    都邑缭绕西山阳，桑榆汗漫漳河曲。<br>
+                    城郭为墟人代改，但有西园明月在。<br>
+                    邺旁高冢多贵臣，蛾眉曼睩共灰尘。<br>
+                    试上铜台歌舞处，唯有秋风愁杀人。
+                </p>
+            </div>
+            <div class="poem-card">
+                <h3 class="poem-title">《幽州夜饮》（边塞名作）</h3>
+                <p class="poem-text">
+                    凉风吹夜雨，萧瑟动寒林。<br>
+                    正有高堂宴，能忘迟暮心？<br>
+                    军中宜剑舞，塞上重笳音。<br>
+                    不作边城将，谁知恩遇深！
+                </p>
+            </div>
+            <div class="poem-card">
+                <h3 class="poem-title">《蜀道后期》（羁旅佳作）</h3>
+                <p class="poem-text">
+                    客心争日月，来往预期程。<br>
+                    秋风不相待，先至洛阳城。<br>
+                    一别武功去，何时复见还？<br>
+                    浮云遮望眼，游子意难安。<br>
+                    蜀道多艰险，归期已后时。<br>
+                    故园东望处，空有泪沾衣。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2024 张说传世 - 传承千年诗韵，弘扬中华文化</p>
+    </footer>
+</div>
+
+<!-- 外部脚本引入 -->
+<script src="../wp-includes/js/jquery/jquery.min.js"></script>
+<script src="../ui/1.12.1/jquery-ui.min.js"></script>
+
+<script>
+    // 设置头像功能
+    function setAvatar(imagePath) {
+        const avatar = document.getElementById('avatar');
+        const avatarImage = document.getElementById('avatarImage');
+
+        if (imagePath) {
+            avatarImage.src = imagePath;
+            avatar.classList.add('has-image');
+        } else {
+            // 移除头像，显示默认文字
+            avatarImage.src = '';
+            avatar.classList.remove('has-image');
+        }
+    }
+
+    // 初始化头像设置
+    function initAvatar() {
+        // 检查是否有从后台设置的头像
+        const avatarData = localStorage.getItem('avatarData');
+        if (avatarData) {
+            setAvatar(avatarData);
+        } else {
+            // 在代码中直接设置头像图片路径
+            setAvatar('../imgs/张说.jpg');
+        }
+    }
+
+    // 页面加载完成
+    document.addEventListener('DOMContentLoaded', function() {
+        // 初始化头像设置
+        initAvatar();
+
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

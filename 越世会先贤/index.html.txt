@@ -1,0 +1,1963 @@
+<!doctype html>
+<html>
+
+<head>
+	<link href="/Public/favicon.ico" type="image/x-icon" rel="shortcut icon" /><!-- Favicon Icon -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="renderer" content="webkit">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta>
+	<meta name="author" content="http://www.fractal-technology.com">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<meta name="format-detection" content="telephone=no,email=no,adress=no">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<meta name="keywords"
+		content="北京大运河博物馆，大运河博物馆，首博东馆，文物征集，精品陈列，京华通惠 运河永济——北京与大运河历史，五光十色——故宫博物院藏古代颜色釉瓷器展，燕赵乘春复此行——京津冀协同发展专题展文化陈列" />
+	<meta name="description"
+		content="北京大运河博物馆网站全面及时介绍北京大运河博物馆概况，提供导览，服务，展览，文物研究，主题活动，党建，资讯介绍等多类服务，努力为公众了解北京大运河博物馆,参观北京大运河博物馆和享受北京大运河博物馆提供的各类文化休闲服务提供支持" />
+
+	<title>北京大运河博物馆</title>
+	<script type="text/javascript">
+		if (!window.matchMedia) {
+			var el = document.createElement('div');
+			el.style.cssText = "position: fixed; left: 0; top: 0; width: 100%; height: 100%; background-color: #575757; z-index: 999999;";
+			el.innerHTML = '<div style="position: absolute; top: 40%; left: 0; right: 0; margin: auto; width: 80%; font-family: Microsoft YaHei; font-size: 2em; font-weight: bold; text-align: center; color: #fff;">您当前使用的浏览器版本过低，<br>建议尽快升级您的浏览器，以获得更好的浏览体验！</div>';
+			document.documentElement.appendChild(el);
+		}
+	</script>
+
+	<link rel="stylesheet" href="/Public/static/themes/css/vendor.css">
+	<!-- inject:css -->
+	<link rel="stylesheet" href="/Public/static/themes/css/main.css">
+	<!-- endinject -->
+	<script src="/Public/static/themes/js/vendor.js"></script>
+	<!-- inject:js -->
+	<script src="/Public/static/themes/js/main.js"></script>
+
+	<script id="rrbayJs" src="/canyou/js/wza.min.js" referrerpolicy="origin"></script>
+	<!-- endinject -->
+	<script>
+		var _hmt = _hmt || [];
+		(function () {
+			var hm = document.createElement("script");
+			hm.src = "https://hm.baidu.com/hm.js?08d100a527f4d7431a275fb6fa1b4ab7";
+			var s = document.getElementsByTagName("script")[0];
+			s.parentNode.insertBefore(hm, s);
+		})();
+	</script>
+
+</head>
+
+<body>
+	<script>
+		$(function () {
+			$('.x-header .widget-area-edit-bg,.x-header .widget-area-edit-title').remove();
+			$('.x-footer .widget-area-edit-bg,.x-footer .widget-area-edit-title').remove();
+			$('.rightNav .widget-area-edit-bg,.rightNav .widget-area-edit-title').remove();
+			$('.x-footer .tit-box').css('pointer-events', 'none');
+		});
+
+	</script>
+	<style>
+		.empty-data {
+			width: 100%;
+			font-size: 25px;
+			padding-top: 8%;
+			padding-bottom: 8%;
+			text-align: center;
+		}
+	</style>
+
+	<div class="l-more cir topping-mod">
+		<div class="middle">
+			<div class="t">返回<br>顶部</div>
+			<div class="icon">
+				<div class="i1"></div>
+				<div class="i2">
+					<div class="i3"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="x-layout">
+		<style>
+			#myalert {
+				display: none;
+			}
+
+			.recruit .block1 {
+				height: auto
+			}
+
+			.layer {
+				background: url(/Public/static/images/con_mask.png);
+				;
+				position: fixed;
+				left: 0;
+				right: 0;
+				top: 0;
+				bottom: 0;
+				width: 100%;
+				height: 100%;
+				z-index: 1000000;
+			}
+
+			.layer .myalert {
+				padding: 30px;
+				background: #fff;
+				width: 240px;
+				position: absolute;
+				margin-top: -100px;
+				top: 50%;
+				left: 50%;
+				margin-left: -120px;
+				text-align: center;
+				z-index: 100000
+			}
+
+			.layer .guan {
+				background: url(/Public/static/images/close.png) no-repeat center;
+				display: block;
+				width: 23px;
+				height: 23px;
+				position: absolute;
+				top: 10px;
+				right: 10px;
+			}
+
+			.layer .text {
+				padding-bottom: 15px;
+				font-size: 16px;
+				color: #474747;
+			}
+
+			.layer .button {
+				background: none;
+				border: 1px solid #bbbbbb;
+				width: 91px;
+				height: 29px;
+				font: 14px/100% "Microsoft YaHei", Arial, Tahoma, Helvetica, sans-serif;
+				color: #707070;
+			}
+		</style>
+		<div id="myalert" class="layer">
+			<div class="myalert">
+				<a href="javascript:;" onclick="myalert_hide();" class="guan"></a>
+				<div class="text">请输入关键字</div>
+				<a><button class="button" id="my_ok"
+						style="cursor:pointer ;opacity: 1;transform: translateY(0px);">确定</button></a>
+			</div>
+		</div>
+		<script>
+			function my_alert(text, callback) {
+				$('#myalert').show();
+				$('#myalert .myalert div').html(text);
+
+				$('#my_ok').click(function () {
+					$('#myalert').hide();
+
+					if (typeof (callback) == 'function') {
+						callback();
+						return false;
+					}
+				});
+			}
+
+			function myalert_hide() {
+				$('#myalert').hide();
+			}
+		</script>
+
+		<div class="x-header ">
+			<div class="home-wrap">
+				<div class="menu-mod">
+					<style>
+						.x-header .logo .widget-area-edit-btn {
+							top: -42px !important;
+						}
+
+						.x-layout .widget-area-edit {
+							width: 1px !important;
+						}
+					</style>
+					<!-- <div class="logo"><a href="/">
+							<img src="/Uploads/Picture/2024/05/14/" alt="" title="" class="i">
+						</a></div> -->
+					<div class="m-show">
+						<div class="tools-mod">
+							<div class="tools-item">
+							
+							</div>
+							<div class="tools-item">
+								<div class="select-mod">
+									<div class="select-bar">
+										<div class="select-txt">
+											<div class="select-val">中</div>
+										</div>
+									</div>
+									<div class="select-cont">
+										<div class="select-opts">
+											<div class="select-item cur"><a href="/">中</a></div>
+											<div class="select-item" style="display: none"><a href="/en_home">En</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="menu-btn"><span class="line"></span></div>
+				</div>
+				<div class="nav-mod">
+					<div class="menu-btn"><span class="line"></span></div>
+					<div class="search-box m-show">
+						<div class="search-txt"><input type="text" class="search-input phone_inp"
+								placeholder="search..."></div>
+						<button class="search-submit xicon xicon-search  phone_sub" type="submit"></button>
+					</div>
+					<div class="nav-box nav-lv1">
+						<div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/">首页</a>
+							</div>
+						</div>
+						<div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/guide.html">微信文字交流</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/guide.html#kfsj">让指尖对话跨越距离</a>
+										</div>
+									</div>
+									<!-- <div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="#kfgg">参观须知</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/guide.html#jtlx">交通路线</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/guide.html#dsxl">导赏线路</a>
+										</div>
+									</div> -->
+								</div>
+							</div>
+						</div>
+						<div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/service.html">视频交流</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/service.html#sbss">面对面般的实时互动</a>
+										</div>
+									</div>
+									<!-- <div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/service.html#zyzfw">志愿者服务</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/service.html#wcfw">纪念品</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/service.html#yzl">云展览</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/service.html#yhbz">运河壁纸</a>
+										</div>
+									</div> -->
+								</div>
+							</div>
+						</div>
+						<div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/fractal/basic_display.html">图谱</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link"
+												href="/fractal/basic_display.html">可视化结构梳理信息关联</a>
+										</div>
+									</div>
+									<!-- <div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/ztzl.html">专题展览</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/lszl.html">临时展览</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/kfzsq.html">开放展示区</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/yiwang.html">以往展览</a>
+										</div>
+									</div> -->
+								</div>
+							</div>
+						</div>
+						<div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/wwyj.html">古人简介</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/wwyj.html#zpcl">凝练文字勾勒先贤生平</a>
+										</div>
+									</div>
+									<!-- <div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/wwyj.html#wwzj">文物征集</a>
+										</div>
+									</div> -->
+								</div>
+							</div>
+						</div>
+						<div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/activity.html">批改奏折游戏</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link"
+												href="/activity.html#hdjs">穿越回朝堂体验批奏折的乐趣</a>
+										</div>
+									</div>
+									<!-- <div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/activity.html#hdyy">活动预约</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/activity.html#sjlb">社教活动</a>
+										</div>
+									</div> -->
+								</div>
+							</div>
+						</div>
+						<!-- <div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/partyBuilding.html">党建</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/zsjzyjh.html">学习资料</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/djdt.html">党建动态</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/dwgk.html">党务公开</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div> -->
+						<!-- <div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/consulting.html">资讯</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/consulting.html#xwdt">新闻动态</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/consulting.html#tzgg">通知公告</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/consulting.html#spzx">视频中心</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div> -->
+						<!-- <div class="nav-item nav-lv1-item">
+							<div class="nav-tit nav-lv1-tit">
+								<a class="nav-link nav-lv1-link" href="/aboutUs.html">关于我们</a>
+								<div class="arr xicon icon-down"></div>
+							</div>
+							<div class="nav-lv nav-lv2">
+								<div class="nav-grp">
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/aboutUs.html#ygjs">博物馆介绍</a>
+										</div>
+									</div>
+									<div class="nav-item nav-lv2-item">
+										<div class="nav-tit nav-lv2-tit">
+											<a class="nav-link nav-lv2-link" href="/aboutUs.html#lxwm">联系我们</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div> -->
+
+						<script>
+							//首页高亮
+							var indexs = "1";
+							if (indexs) {
+								$(".nav-lv1-item:first").addClass("cur");
+							}
+							//一级高亮
+							var nowurl = (("" != 'javascript:void(0);') && ("" != "")) ? "" : window.location.pathname;
+							$(' .nav-lv1-item a').each(function () {
+								var listurl = $(this).attr('href');
+								console.log(nowurl);
+								if (nowurl == listurl || ((nowurl == '' || $.trim(nowurl).length == 0) && listurl == '/') || listurl == '' || listurl == '') {
+									$('.nav-lv1-item').removeClass('cur');
+									$(this).parents('.nav-lv1-item').addClass('cur');
+								}
+							});
+
+							var parent_id = "";
+							var detail_id = "";
+							// if(parent_id == 10 || detail_id == 15 || detail_id == 27 || detail_id == 32 || detail_id == 33 || detail_id == 34 || detail_id == 35){
+							//     $(".nav-lv1-item").eq(1).addClass("cur").siblings().removeClass("cur");
+							// }
+							// if(detail_id == 16){
+							//     $(".nav-lv1-item").eq(3).addClass("cur").siblings().removeClass("cur");
+							// }
+
+							// $(".nav-lv1-item").on("click", function () {
+							//     var listurl = $(this).find("a").attr('href');
+							//     if(listurl != '/#gxjy' && listurl != '/#wqhx') {
+							//         $(this).addClass("cur").siblings().removeClass("cur");
+							//     }
+							// })
+						</script>
+					</div>
+				</div>
+				<div class="tools-mod p-show">
+					<div class="tools-item search-mod">
+						<div class="search-tap xicon xicon-search"></div>
+						<div class="search-box">
+							<div class="search-txt"><input type="text" class="search-input inp_s"
+									placeholder="search...">
+							</div>
+							<div class="search-btn"><button class="search-submit xicon xicon-search pc_sub"
+									type="submit"></button></div>
+						</div>
+					</div>
+
+					<div class="tools-item">
+						<div class="tbox">
+							<a id="wzayd" href="javascript:;" title="网站信息无障碍工具条" class="t-a wzayd"
+								accesskey="g">无障碍辅助工具</a>
+							<div class="select-mod">
+								<div class="select-bar">
+									<div class="select-txt">
+										<div class="select-val">中</div>
+									</div>
+								</div>
+								<div class="select-cont">
+									<div class="select-opts">
+										<div class="select-item cur"><a href="/">中</a></div>
+										<div class="select-item" style="display: none"><a href="/en_home">En</a></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+
+				</div>
+			</div>
+
+		</div>
+		<script type="text/javascript">
+			$(function () {
+
+				$(".inp_s").focus(function () {
+					var val = $(this).val();
+					if (val === "请输入您要查询的内容") {
+						$(this).val("");
+					}
+				});
+				// $(".inp_s").blur(function(){
+				//     var val = $(this).val();
+				//     if(!val){
+				//         $(this).val("search");
+				//     }
+				// });
+				$('.pc_sub').click(function () {
+					var keywords = $('.inp_s').val();
+					if (keywords == '' || keywords == 'search...' || keywords == '.') {
+						my_alert("请输入搜索关键词");
+						return false;
+					} else {
+						window.open("/searchs/keywords/" + encodeURI(keywords));
+					}
+				});
+				$('.inp_s').keypress(function (e) {
+					var keycode = (e.keyCode ? e.keyCode : e.which)
+					if (keycode == 13) {
+						var keywords = $('.inp_s').val();
+						if (keywords == '' || keywords == 'search...' || keywords == '.') {
+							my_alert("请输入搜索关键词");
+							return false;
+						}
+						var keys = "";
+						if (!keys) {
+							window.open("/searchs/keywords/" + encodeURI(keywords));
+							return false;
+						} else {
+							window.location.href = "/searchs/keywords/" + encodeURI(keywords);
+							return false;
+						}
+					}
+				});
+
+				$(".phone_inp").focus(function () {
+					var val = $(this).val();
+					if (val === "请输入您要查询的内容") {
+						$(this).val("");
+					}
+				});
+
+				$('.phone_sub').click(function () {
+					var keywords = $('.phone_inp').val();
+					if (keywords == '' || keywords == '请输入关键字' || keywords == '.') {
+						my_alert("请输入搜索关键词");
+						return false;
+					} else {
+						window.open("/searchs/keywords/" + encodeURI(keywords));
+					}
+				});
+				$('.phone_inp').keypress(function (e) {
+					var keycode = (e.keyCode ? e.keyCode : e.which)
+					if (keycode == 13) {
+						var keywords = $('.phone_inp').val();
+						if (keywords == '' || keywords == '请输入关键字' || keywords == '.') {
+							my_alert("请输入搜索关键词");
+							return false;
+						}
+						var keys = "";
+						if (!keys) {
+							window.open("/searchs/keywords/" + encodeURI(keywords));
+							return false;
+						} else {
+							window.location.href = "/searchs/keywords/" + encodeURI(keywords);
+							return false;
+						}
+					}
+				});
+			});
+		</script>
+
+		<script>
+			$(".x-header").addClass("home-header")
+		</script>
+		<div class="x-container" data-pt="false">
+			<style>
+				.home1 .widget-area-edit-btn {
+					top: 221px !important;
+				}
+
+				.home1 .widget-area-edit {
+					z-index: 9999 !important
+				}
+
+				.h_banner .widget-area-edit {
+					width: 0px !important
+				}
+			</style>
+			<div class="home1 h_banner">
+				<div class="banner mbAndPc">
+					<div class="focus">
+						<div class="ul">
+							<div class="li">
+								<div class="box">
+									<!-- <a class="a p-show"
+										style="background-image:url(/Uploads/Picture/2025/05/19/s682ac2a8e8257.jpg);"
+										cursor: default;" ">
+										<div class=" mask" style="background-color: rgba(0, 0, 0, 0);">
+
+								</div>
+								</a> -->
+									<video class="video1 p-show" muted="" webkit-playsinline="" playsinline=""
+									x5-playsinline="" x-webkit-airplay="allow">
+									<source src="/Uploads/Picture/111/1.mp4" type="video/mp4" />=================================================================
+								</video>
+									<!-- <a class="a m-show"
+										style="background-image:url(/Uploads/Picture/2025/05/18/s682aafd75c12b.jpg);"
+										cursor: default;"">
+										<div class="mask" style="background-color: rgba(0, 0, 0, 0)"></div>
+									</a> -->
+								</div>
+							</div>
+							<div class="li">
+								<video class="video1 p-show" muted="" webkit-playsinline="" playsinline=""
+									x5-playsinline="" x-webkit-airplay="allow">
+									<source src="/Uploads/Picture/111/1.mp4" type="video/mp4" />=================================================================
+								</video>
+								<!-- <video class="video1 m-show" muted="" preload="auto"
+									poster="/Public/static/images/fakeimgs/1080_1699.png" webkit-playsinline=""
+									playsinline="" x5-playsinline="" x-webkit-airplay="allow">
+									<source src="/Uploads/Media/2024/11/08/m672df15d9f88b.mp4" type="video/mp4" />
+								</video> -->
+								<!-- <div class="icon m-show"></div> -->
+							</div>
+						</div>
+					</div>
+					<div class="slick-nav">
+						<div class="i1 hide-1320"><img src="/Public/static/themes/image/lyj/i1.png" alt=""></div>
+						<div class="i2 hide-1320"><img src="/Public/static/themes/image/lyj/i2.png" alt=""></div>
+					</div>
+				</div>
+			</div>
+			<!-- <div class="home2">
+				<div class="home-wrap">
+					<div class="bgi1 hide-1320"></div>
+					<div class="bgi2 hide-1320"><img src="/Public/static/themes/image/lyj/i3.png" alt=""></div>
+					<div class="leftBox">
+						<div class="unit1">
+							<div class="l-title ver">
+								<div class="tit1 trans-y">入馆须知</div>
+								<div class="p trans-y">感受千年文脉，述说运河故事</div>
+							</div>
+
+							<div class="moreBox">
+							</div>
+						</div>
+						<div class="inner ">
+							<div class="list">
+								<div class="item trans-x">
+									<a href="/guide.html#kfgg">
+										<div class="icon"><img src="/Uploads/Picture/2024/05/10/s663e0ecfcf98d.png"
+												alt="" class="i"></div>
+										<div class="txt">参观须知</div>
+									</a>
+								</div>
+								<div class="item trans-x">
+									<a href="/guide.html#jtlx">
+										<div class="icon"><img src="/Uploads/Picture/2024/05/10/s663e0ec56b457.png"
+												alt="" class="i"></div>
+										<div class="txt">交通路线</div>
+									</a>
+								</div>
+								<div class="item trans-x">
+									<a href="/guide.html#dsxl">
+										<div class="icon"><img src="/Uploads/Picture/2024/05/10/s663e0ebae4852.png"
+												alt="" class="i"></div>
+										<div class="txt">楼层分布</div>
+									</a>
+								</div>
+								<div class="item trans-x">
+									<a href="/service.html#sbss">
+										<div class="icon"><img src="/Uploads/Picture/2024/05/10/s663e0eae40273.png"
+												alt="" class="i"></div>
+										<div class="txt">服务设施</div>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="rightBox">
+						<div class="bg1 trans-x1"></div>
+						<style>
+							.home2_right .widget-area-edit {
+								width: 0px !important
+							}
+						</style>
+						<div class="unit1 trans-x1 home2_right">
+							<div class="img"><img src="/Uploads/Picture/2024/05/18/s6648a85230d63.png" alt="" title=""
+									class="i"></div>
+							<div class="mask"></div>
+							<div class="text">
+								<div class="table">
+									<table>
+										<tbody>
+											<tr class="tit1">
+												<td>开馆时间</td>
+												<td></td>
+												<td>闭馆时间</td>
+											</tr>
+											<tr class="dates">
+												<td>10:00</td>
+												<td style="padding: 0 20px;">-</td>
+												<td>20:00</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="tips">19:00 停止入馆，每周一为闭馆日，法定节假日正常开馆。 </div>
+							</div>
+						</div>
+						<div class="unit2 trans-x1">
+							<div>
+								<style type="text/css">
+									.home2 .rightBox .unit2 .inner {
+										background: url(/Public/static/themes/image/lyj/jpg1.jpg) no-repeat center;
+										background-size: cover;
+									}
+								</style>
+							</div>
+							<div class="inner">
+								<div class="tit1">
+									<div>参观服务</div>
+								</div>
+								<style>
+									.pBox .widget-area-edit-btn {
+										top: -31px !important;
+									}
+								</style>
+								<div class="pBox ">
+									<div class="p">1、观众参观免预约。 </div>
+									<div class="p">2、观众入馆需持有效身份证件，现场验证并进行安检后，方可进入。 </div>
+									<div class="p">3、未满14岁（含14周岁）的未成年人入馆参观需有成年人陪护，陪护人及未成年人需携带有效身份证件现场验证，并进行安检后，方可进入。
+									</div>
+									<div class="p">4、特殊情况另行公告。 </div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div> -->
+			<!-- <div class="home3">
+				<div class="home-wrap">
+					<div class="cont">
+						<div class="bgi"></div>
+						<div class="unit unit0">
+							
+							<div class="list">
+								<div class="item"></div>
+								<div class="item hor"></div>
+								<div class="item hor"></div>
+								<div class="item hor"></div>
+							</div>
+							<div class="list">
+								<div class="item ver hgt2"></div>
+								<div class="item ver hgt2"></div>
+								<div class="item ver hgt3"></div>
+								<div class="item ver hgt4"></div>
+							</div>
+						</div>
+						<div class="unit unit1">
+							<div class="list">
+								<div class="item wdh60">
+									<div class="cell">
+										<div class="l-title">
+											<div class="tit1">服务设施</div>
+											<div class="p">
+												北京大运河博物馆建设是贯彻落实习近平总书记关于北京大运河保护传承利用重要指示批示精神的重要成果，是北京建设“博物馆之城”和北京大运河文化带的龙头工程，是推动京津冀协同发展和全国文化中心建设的标志性项目。<br />
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item hgt2"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item wdh80"></div>
+								<div class="item"></div>
+							</div>
+							<style type="text/css">
+								.home3 .bgi {
+									background: url(/Public/static/themes/image/lyj/jpg3.jpg) no-repeat center;
+									background-size: cover;
+								}
+							</style>
+						</div>
+						<style>
+							.home3 .unit2 .widget-area-edit-btn {
+								left: 1031px !important;
+							}
+
+							.home3 .unit2 .widget-area-edit {
+								z-index: 9999 !important
+							}
+						</style>
+						<div class="unit unit2 ">
+							<div class="slick-mod">
+								<div class="slick-item">
+									<div class="list">
+										<div class="item wdh60"></div>
+										<div class="item current" data-type="0">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">运河食舫（餐饮服务）</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item " data-type="1">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">码头小叙（咖啡厅）</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item " data-type="2">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">运河小铺（文创体验）</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item " data-type="3">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">运河书屋（阅读空间）</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item hgt2"></div>
+										<div class="item " data-type="4">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">运河风物（文创空间）</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item " data-type="5">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">讲解服务</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item wdh80"></div>
+										<div class="item"></div>
+									</div>
+								</div>
+								<div class="slick-item">
+									<div class="list">
+										<div class="item wdh60"></div>
+										<div class="item current" data-type="6">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">便民服务</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item " data-type="7">
+											<div class="mask" style="background-color: rgba(203, 188, 174, 0.6);">
+											</div>
+											<div class="cell">
+												<div class="t1">咨询服务</div>
+												<div class="icon"><img src="/Public/static/themes/image/more2.png"
+														alt="" class="i"></div>
+											</div>
+										</div>
+										<div class="item"></div>
+										<div class="item wdh80"></div>
+										<div class="item"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="unit unit3">
+							
+							<div class="list">
+								<div class="item wdh60"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item hgt2">
+									<div class="bgi1"></div>
+									<a style="cursor: default;" class="l-more cir">
+										<div class="middle">
+											<div class="t">服务</div>
+											<div class="icon">
+												<div class="i1"></div>
+												<div class="i2">
+													<div class="i3"></div>
+												</div>
+											</div>
+										</div>
+									</a>
+									<div class="bgi1"></div>
+								</div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item"></div>
+								<div class="item wdh80">
+									<div class="tab-cont">
+										<div class="tab-item act" data-type="0">
+											<div class="t1">运河食舫（餐饮服务）</div>
+											<div class="p">位于共享大厅地下一层，提供文创餐食等相关服务。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="1">
+											<div class="t1">码头小叙（咖啡厅）</div>
+											<div class="p">位于共享大厅二层平台，提供咖啡茶饮、咖啡文创等相关服务。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="2">
+											<div class="t1">运河小铺（文创体验）</div>
+											<div class="p">位于共享大厅地下一层，提供文创产品、非遗互动等相关服务。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="3">
+											<div class="t1">运河书屋（阅读空间）</div>
+											<div class="p">位于展陈大楼一层，紧邻水街西口，提供图书出版物销售、阅读等相关服务。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="4">
+											<div class="t1">运河风物（文创空间）</div>
+											<div class="p">位于展陈大楼一层，紧邻水街东口，提供文创产品、主题邮局、互动体验、研学等相关服务。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="5">
+											<div class="t1">讲解服务</div>
+											<div class="p">
+												博物馆为观众提供人工定时免费讲解服务。讲解时间为10:30、14:30。（如遇展厅临时关闭等特殊情况，将暂停讲解服务，给您带来的不便，敬请谅解！）
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="6">
+											<div class="t1">便民服务</div>
+											<div class="p">博物馆为观众提供饮用水、母婴室、寄存柜、急救箱、休息座椅等，提供轮椅，以满足观众不同需求。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+										<div class="tab-item " data-type="7">
+											<div class="t1">咨询服务</div>
+											<div class="p">在共享大厅首层及地下一层分别设有咨询台，为到馆观众提供相关服务咨询。 </div>
+											<div class="icon"><img src="/Public/static/themes/image/more1.png" alt=""
+													class="i"></div>
+										</div>
+									</div>
+								</div>
+								<div class="item wdh20">
+									<div class="bgi1"></div>
+									<div class="slick-nav">
+										<div class="slick-arrbox"></div>
+									</div>
+									<div class="bgi1"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div> -->
+			<div class="home4">
+				<div class="home-wrap">
+					<!-- <div class="l-title tac">
+						<div class="tit1">
+							<div>最新动态</div>
+						</div>
+						<div class="p">
+
+							<div>用实际行动建设北京大运河文化中心<br></div>
+						</div>
+					</div> -->
+					<div class="cont">
+
+						<style>
+							.home4 .bgi .widget-area-edit-btn {
+								top: 835px !important;
+							}
+						</style>
+						<!-- <div class="bgi"><video class="video-js" object-fit="cover" autoplay loop muted
+								webkit-playsinline="" playsinline="" x5-video-player-type="h5"
+								controlsList="nodownload">
+								<source src="/Uploads/Media/2024/05/13/m66420d3a38372.mp4" type="video/mp4">
+							</video></div>
+						<div class="unit1 trans-x">
+							<div class="bgs1">
+								
+								<img src="" alt="" class="i">
+								<div class="mask"></div>
+								
+							</div> -->
+
+							<style>
+								.home4_img .widget-area-edit-btn {
+									top: -45px !important;
+									left: 185px !important;
+								}
+							</style>
+							<!-- <div class="home4_img">
+								<div class="slick-mod">
+									<div class="slick-item">
+										<div class="animat">
+											<a href="/jzzm.html" target="_blank">
+												<div class="img">
+													<img src="/Uploads/Picture/2024/05/13/s66420cd47ca7a.jpg" alt=""
+														title="" class="i">
+													<div class="mask"></div>
+												</div>
+											</a>
+										</div>
+									</div>
+									<div class="slick-item">
+										<div class="animat">
+											<a href="/jzzm.html">
+												<div class="img">
+													<img src="/Uploads/Picture/2024/05/13/s66420cd9dd30a.jpg" alt=""
+														title="" class="i">
+													<div class="mask"></div>
+												</div>
+											</a>
+										</div>
+									</div>
+									<div class="slick-item">
+										<div class="animat">
+											<a href="/jzzm.html">
+												<div class="img">
+													<img src="/Uploads/Picture/2024/05/13/s66420cdec10e2.jpg" alt=""
+														title="" class="i">
+													<div class="mask"></div>
+												</div>
+											</a>
+										</div>
+									</div>
+								</div>
+							</div> -->
+							 <!-- <div class="slick-mod">
+						<div class="slick-item">
+							<div class="animat">
+								<div class="img"><img src="/Public/static/themes/image/lyj/jpg4.jpg" alt="" class="i">
+									<div class="mask"></div>
+								</div>
+							</div>
+						</div>
+						<div class="slick-item">
+							<div class="animat">
+								<div class="img"><img src="/Public/static/themes/image/lyj/jpg5.jpg" alt="" class="i">
+									<div class="mask"></div>
+								</div>
+							</div>
+						</div>
+						<div class="slick-item">
+							<div class="animat">
+								<div class="img"><img src="/Public/static/themes/image/lyj/jpg7.jpg" alt="" class="i">
+									<div class="mask"></div>
+								</div>
+							</div>
+						</div>
+					</div> -->
+							<!-- <div>
+								<div class="jzzm">
+									<img src="/Uploads/Picture/2024/05/21/s664c5be50cbfe.png" alt="" class="i">
+								</div>
+							</div> -->
+							<!-- <div class="jzzm"><img src="/Public/static/themes/image/lyj/png3.png" alt="" class="i"></div> -->
+						</div>
+						<style>
+							.home4_chose .widget-area-edit-btn {
+								top: -50px !important;
+							}
+
+							.home4_link_more .widget-area-edit {
+								width: 0px !important;
+							}
+						</style>
+						<!-- <div class="unit2 home4_chose">
+							<div class="bg1 trans-x"></div>
+							<div class="list">
+								<div class="item item1">
+									<a href="/detail/726.html" target="_blank">
+										<div class="img"><img src="/Uploads/Picture/2025/08/29/s68b17478080f0.png"
+												alt="" title="" class="i"></div>
+										<div class="text">
+											<div class="dates"><span>29</span>.2025.08</div>
+											<div class="tit1">僻字有料｜从酒器到兵器，这些 “硬核装备” 的名字您认识几个？</div>
+											<div class="desc">
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more3.png" alt=""
+													class="i"></div>
+										</div>
+									</a>
+								</div>
+								<div class="item item2">
+									<a href="/detail/725.html" target="_blank">
+										<div class="img"><img src="/Uploads/Picture/2025/08/29/s68b174873c7a6.png"
+												alt="" title="" class="i"></div>
+										<div class="text">
+											<div class="dates"><span>29</span>.2025.08</div>
+											<div class="tit1">展览解读｜历史的拼图：杂项展品中的宋辽文明印记</div>
+											<div class="desc">
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more3.png" alt=""
+													class="i"></div>
+										</div>
+									</a>
+								</div>
+								<div class="item item3">
+									<a href="/detail/724.html" target="_blank">
+										<div class="img"><img src="/Uploads/Picture/2025/08/29/s68b174aa650df.png"
+												alt="" title="" class="i"></div>
+										<div class="text">
+											<div class="dates"><span>29</span>.2025.08</div>
+											<div class="tit1">社教活动｜9月社教活动来袭，快来预约吧！</div>
+											<div class="desc">
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more3.png" alt=""
+													class="i"></div>
+										</div>
+									</a>
+								</div>
+							</div>
+							<div class="moreBox">
+								<a href="/news.html" class="l-more">
+									<div class="middle">
+										<div class="t">MORE</div>
+										<div class="icon">
+											<div class="i1"></div>
+											<div class="i2">
+												<div class="i3"></div>
+											</div>
+										</div>
+									</div>
+								</a>
+							</div>
+						</div> -->
+					</div>
+				</div>
+			</div>
+			<div class="home5">
+				<div class="home-wrap">
+					<div class="cont">
+						<div class="bgi hide-1320"><img src="/Public/static/themes/image/lyj/i4.png" alt=""></div>
+						<style>
+							.home5_unit1 .widget-area-edit-btn {
+								top: -50px !important;
+							}
+						</style>
+						<div class="unit1 home5_unit1">
+							<div class="l-title ver-rl">
+								<div class="tit1"></div>
+								<div class="p">艺术与科学，正等待你的发现</div>
+							</div>
+							<div class="moreBox p-show">
+								<a href="/fractal/basic_display.html" class="l-more">
+									<div class="middle">
+										<div class="t">MORE</div>
+										<div class="icon">
+											<div class="i1"></div>
+											<div class="i2">
+												<div class="i3"></div>
+											</div>
+										</div>
+									</div>
+								</a>
+							</div>
+						</div>
+						<div class="unit2">
+							<div class="list">
+								<div class="item item1">
+									<div class="tit-box">
+										<a href="/exhibit.html" class="t-a">
+											<div class="t1">
+												<div class="t">古人简介</div>
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more2.png" alt=""
+													class="i"></div>
+										</a>
+									</div>
+									<div class="info">
+										<div class="animat">
+											<div class="img"
+												style="background-image: url(/Uploads/Picture/111/古人简介.jpg);">
+												<div class="bg-bar"></div>
+											</div>
+										</div>
+										<div class="text f-shscnm">
+											<div class="tit1">京华通惠 运河永济</div>
+											<div class="p">从孔子周游列国的足迹到李时珍著书的艰辛，短短数语勾勒出立体形象。</div>
+										</div>
+									</div>
+								</div>
+								<div class="item item2">
+									<div class="tit-box">
+										<a href="/ztzl.html" class="t-a">
+											<div class="t1">
+												<div class="t">批改奏折游戏</div>
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more2.png" alt=""
+													class="i"></div>
+										</a>
+									</div>
+									<div class="info">
+										<div class="animat">
+											<div class="img"
+												style="background-image: url(/Uploads/Picture/111/批改奏折游戏.jpg);">
+												<div class="bg-bar"></div>
+											</div>
+										</div>
+										<div class="text f-shscnm">
+											<div class="tit1">沧海撷珠</div>
+											<div class="p">更有 “丹笔理朝章” 带你沉浸式体验批改奏折的乐趣，化身帝王批阅林则徐的禁烟奏折</div>
+										</div>
+									</div>
+								</div>
+								<div class="item item3">
+									<div class="tit-box">
+										<a href="https://www.canalmuseum.org.cn/subject/jyqyzl_PC/" class="t-a">
+											<div class="t1">
+												<div class="t">图谱</div>
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more2.png" alt=""
+													class="i"></div>
+										</a>
+									</div>
+									<div class="info">
+										<div class="animat">
+											<div class="img"
+												style="background-image: url(/Uploads/Picture/111/图谱.jpg);">
+												<div class="bg-bar"></div>
+											</div>
+										</div>
+										<div class="text f-shscnm">
+											<div class="tit1">宋韵辽风</div>
+											<div class="p">想厘清古人之间的复杂联系？“世系溯源图” 用清晰的图谱呈现人物关系</div>
+										</div>
+									</div>
+								</div>
+								<div class="item item1">
+									<div class="tit-box">
+										<a href="/exhibit.html" class="t-a">
+											<div class="t1">
+												<div class="t">微信文字交流</div>
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more2.png" alt=""
+													class="i"></div>
+										</a>
+									</div>
+									<div class="info">
+										<div class="animat">
+											<div class="img"
+												style="background-image: url(/Uploads/Picture/111/微信文字交流.jpg);">
+												<div class="bg-bar"></div>
+											</div>
+										</div>
+										<div class="text f-shscnm">
+											<div class="tit1">京华通惠 运河永济</div>
+											<div class="p">“翰墨通古意” 让你以文字为桥，与屈原探讨《离骚》的幽思</div>
+										</div>
+									</div>
+								</div>
+								<div class="item item3">
+									<div class="tit-box">
+										<a href="https://www.canalmuseum.org.cn/subject/jyqyzl_PC/" class="t-a">
+											<div class="t1">
+												<div class="t">视频交流</div>
+											</div>
+											<div class="icon"><img src="/Public/static/themes/image/more2.png" alt=""
+													class="i"></div>
+										</a>
+									</div>
+									<div class="info">
+										<div class="animat">
+											<div class="img"
+												style="background-image: url(/Uploads/Picture/111/视频交流.jpg);">
+												<div class="bg-bar"></div>
+											</div>
+										</div>
+										<div class="text f-shscnm">
+											<div class="tit1">宋韵辽风</div>
+											<div class="p">“云屏见故人” 则打破时空壁垒，通过视频互动让你亲眼目睹李白 “斗酒诗百篇” 的豪情</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="moreBox m-show">
+								<a href="/fractal/basic_display.html" class="l-more">
+									<div class="middle">
+										<div class="t">MORE</div>
+										<div class="icon">
+											<div class="i1"></div>
+											<div class="i2">
+												<div class="i3"></div>
+											</div>
+										</div>
+									</div>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="home6">
+				<div class="home-wrap">
+					<div class="cont">
+						<div class="unit1">
+							<div class="bg1"><img src="/古人头像/王昌龄.jpg" alt="" class="i">
+							</div>
+							<div class="bg2"><img src="/古人头像/杜甫.jpg" alt="" class="i">
+							</div>
+							<style type="text/css">
+								.home6 .cont {
+									background: url(/Uploads/Picture/2024/05/13/s66420e0e8c09f.jpg) no-repeat center;
+									background-size: cover;
+								}
+
+								.home6 .bgi {
+									background: url(/Uploads/Picture/2024/05/13/s66420e1e6ec50.png) no-repeat center;
+									background-size: cover;
+								}
+							</style>
+						</div>
+						<div class="inner">
+							<div class="l-title ver">
+								<div class="tit1">
+									<div>教育活动</div>
+								</div>
+								<div class="p">
+
+									<div>解读人物背景，讲述文明发展的故事</div>
+								</div>
+							</div>
+
+							<div class="info">
+								<div class="bg3">
+									<div class="bgi"></div>
+								</div>
+								<div>
+									<div class="imgBox">
+										<div class="slick-mod slick1">
+											<div class="slick-item">
+												<div class="img">
+													<a href="/activity.html">
+														<img src="/古人头像/4444.jpg" alt=""
+															title="" class="i">
+													</a>
+												</div>
+											</div>
+											<div class="slick-item">
+												<div class="img">
+													<a href="/sj.html">
+														<img src="/古人头像/55555.jpg" alt=""
+															title="" class="i">
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="textBox">
+										<div class="slick-mod slick2">
+											<div class="slick-item">
+												<div class="text">
+													<div class="scroll-mod">
+														<div class="tit1 f-shscnm">简介</div>
+														<div class="desc">
+															<div class="p">
+																在这里，历史不再是冰冷的文字，而是可触可感的鲜活生命 —— 与古人对话，触摸历史温度，就在这座线上历史博物馆。
+															</div>
+														</div>
+													</div>
+													<div class="moreBox">
+														<a href="/activity.html" class="l-more2">
+															<div class="t">more</div>
+															<div class="icon">
+																<div class="i1"></div>
+																<div class="i2"></div>
+															</div>
+														</a>
+													</div>
+												</div>
+											</div>
+											<div class="slick-item">
+												<div class="text">
+													<div class="scroll-mod">
+														<div class="tit1 f-shscnm">简介</div>
+														<div class="desc">
+															<div class="p">
+																北京大运河博物馆（首都博物馆东馆）（以下简称“首博东馆”）在传统参观讲解和研学等活动基础上，积极创新，探索出具有首博东馆特色的社会教育形式。
+															</div>
+														</div>
+													</div>
+													<div class="moreBox">
+														<a href="/sj.html" class="l-more2">
+															<div class="t">more</div>
+															<div class="icon">
+																<div class="i1"></div>
+																<div class="i2"></div>
+															</div>
+														</a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="bot-nav">
+									<div class="tit1 f-shscnm">
+
+										<div>社教空间</div>
+									</div>
+									<div class="slick-nav"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="home7">
+				<div class="home-wrap">
+					<div class="top">
+						<div class="bg1"><img src="/Uploads/Picture/2024/05/10/s663e11863d304.png" alt="" class="i">
+						</div>
+						<div class="bg2"><img src="/Uploads/Picture/2024/05/10/s663e11914802a.png" alt="" class="i">
+						</div>
+						<div class="bg3"><img src="/Uploads/Picture/2024/05/10/s663e1198d6e7a.png" alt="" class="i">
+						</div>
+					</div>
+					<div class="cont">
+						<div class="l-title tac">
+							<div class="tit1">
+								<div>更多内容</div>
+							</div>
+							<div class="p">
+
+								<div>著名历史人物介绍</div>
+							</div>
+						</div>
+						<div class="inner">
+							<div class="list">
+								<div class="item">
+									<a href="/wwyj.html#wwzj" target="_blank">
+										<div class="icon"><img src="/古人头像/李隆基.png"
+												alt="" class="i"></div>
+										<div class="tit1 tac">
+											<div class="t1">李隆基</div>
+											<div class="t2">唐朝在位时间最长的皇帝</div>
+										</div>
+										<div class="desc tac">
+											李隆基是唐高宗李治与武则天之孙，唐睿宗李旦第三子，母为窦德妃。因排行第三，初封楚王，后改封临淄王。<br />
+										</div>
+										<div class="ico"><img src="/Public/static/themes/image/more3.png" alt=""
+												class="i">
+										</div>
+									</a>
+								</div>
+								<div class="item">
+									<a href="/yzl.html" target="_blank">
+										<div class="icon"><img src="/古人头像/刘长卿.png"
+												alt="" class="i"></div>
+										<div class="tit1 tac">
+											<div class="t1">刘长卿</div>
+											<div class="t2">五言律诗见长，被誉为 “五言长城”</div>
+										</div>
+										<div class="desc tac">尤其工于五言律诗，格律严谨，对仗工整，语言凝练，被时人称为 “五言长城”，意为其五言诗成就无人能及。 </div>
+										<div class="ico"><img src="/Public/static/themes/image/more3.png" alt=""
+												class="i">
+										</div>
+									</a>
+								</div>
+								<div class="item">
+									<a href="/aboutUs.html" target="_blank">
+										<div class="icon"><img src="/古人头像/岑参.png"
+												alt="" class="i"></div>
+										<div class="tit1 tac">
+											<div class="t1">岑参</div>
+											<div class="t2">盛唐边塞诗派的杰出代表</div>
+										</div>
+										<div class="desc tac">岑参的诗歌题材广泛，包括述志、赠答、山水、行旅等，而以边塞诗最为突出。他两度出塞，创作了七十多首边塞诗。 </div>
+										<div class="ico"><img src="/Public/static/themes/image/more3.png" alt=""
+												class="i">
+										</div>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- inject:private:js -->
+		<script>
+			"use strict";
+
+			$(function () {
+				$('.home3 .unit.unit2 .slick-mod').on('afterChange', function () {
+					$(".home3 .unit3 .tab-item").eq($(".home3 .slick-slide.slick-active").find(".current").attr(
+						"data-type")).addClass("act").siblings().removeClass("act");
+				});
+				$('.home3 .unit.unit2 .slick-mod').slick({
+					autoplay: false,
+					appendArrows: '.home3 .unit .list .item .slick-nav .slick-arrbox',
+					dots: false,
+					fade: true,
+					infinite: false
+				});
+				$(".home3 .unit2 .list .item").each(function () {
+					var _this = $(this);
+
+					var _type = _this.attr("data-type");
+
+					_this.on('mouseenter', function () {
+						if (_this.find(".cell").length > 0) {
+							$(".home3 .unit3 .tab-item").removeClass("act");
+
+							_this.addClass("current").siblings().removeClass("current");
+
+							$(".home3 .unit3 .tab-item").each(function () {
+								var _tab_type = $(this).attr("data-type");
+
+								if (_type == _tab_type) {
+									$(this).addClass("act");
+								}
+							});
+						}
+					});
+				});
+				$('.home4 .unit1 .slick-mod').on('init', function () {
+					var _src = $(".home4 .unit1 .slick-mod .slick-current").find(".img .i").attr("src");
+
+					$(".home4 .unit1 .bgs1 .i").attr("src", _src);
+				});
+				$('.home4 .unit1 .slick-mod').on('beforeChange', function (e, s, c, n) {
+					var _src = $(".home4 .unit1 .slick-mod .slick-slide").eq(c).find(".img .i").attr("src");
+
+					$(".home4 .unit1 .bgs1 .i").attr("src", _src);
+				});
+				$('.home4 .unit1 .slick-mod').slick({
+					autoplay: true,
+					arrows: false,
+					dots: true,
+					fade: true,
+					infinite: true
+				});
+				$('.home6 .slick-mod.slick1').slick({
+					autoplay: true,
+					arrows: false,
+					appendDots: ".home6 .slick-nav",
+					dots: true,
+					fade: true,
+					infinite: true,
+					asNavFor: $('.home6 .slick-mod.slick2')
+				});
+				$('.home6 .slick-mod.slick2').slick({
+					autoplay: true,
+					arrows: false,
+					dots: false,
+					fade: true,
+					infinite: true
+				}); // 动画
+				// 方法
+
+				function GetRandomNum(Min, Max) {
+					var Range = Max - Min;
+					var Rand = Math.random();
+					return Min + Math.round(Rand * Range);
+				}
+
+				;
+				$.xRoll({
+					anchor: {
+						elm: ".home2"
+					},
+					item: {
+						elm: ".home2 .trans-y"
+					},
+					tween: {
+						y: "100px"
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: ".home2 .leftBox .inner"
+					},
+					item: {
+						elm: ".home2 .trans-x"
+					},
+					tween: {
+						x: "-100px"
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: ".home2"
+					},
+					item: {
+						elm: ".home2 .trans-x1"
+					},
+					tween: {
+						x: "100px",
+						stagger: 0.8,
+						duration: 2
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					item: {
+						elm: '.home3 .unit0'
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					item: {
+						elm: '.home3 .unit1 .l-title'
+					},
+					tween: {
+						x: "-100px",
+						duration: 2
+					},
+					config: {
+						once: true
+					},
+					onEnter: function onEnter() {
+						$(".home3 .unit.unit2 .slick-current .list .item").each(function () {
+							if ($(this).attr("data-type")) {
+								var s = GetRandomNum(5, 15);
+								$(this).css("transition-delay", s * 0.1 + "s");
+							}
+						});
+						setTimeout(function () {
+							$.xRoll({
+								item: {
+									elm: ".home3 .unit2 .list"
+								},
+								config: {
+									once: true
+								}
+							});
+							$.xRoll({
+								item: {
+									elm: ".home3 .unit .list .item .tab-cont"
+								},
+								config: {
+									once: true
+								}
+							});
+							$.xRoll({
+								item: {
+									elm: ".home3 .unit3"
+								},
+								config: {
+									once: true
+								}
+							});
+						}, 1000);
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: ".home4"
+					},
+					item: {
+						elm: ".home4 .trans-x"
+					},
+					tween: {
+						x: "100px",
+						stagger: 0.8,
+						duration: 2
+					},
+					config: {
+						once: true
+					},
+					onEnter: function onEnter() {
+						$('.home4 .unit2 .list .item').each(function () {
+							var s = GetRandomNum(5, 15);
+							$(this).find("a").css("transition-delay", s * 0.1 + "s");
+						});
+						setTimeout(function () {
+							$('.home4 .unit2 .list').addClass("showd");
+						}, 2000);
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: '.home5 .cont .unit2 .list .item1'
+					},
+					item: {
+						elm: '.home5 .cont .unit2 .list .item1'
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: '.home5 .cont .unit2 .list .item2'
+					},
+					item: {
+						elm: '.home5 .cont .unit2 .list .item2'
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: '.home5 .cont .unit2 .list .item3'
+					},
+					item: {
+						elm: '.home5 .cont .unit2 .list .item3'
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: ".home6"
+					},
+					scroller: {
+						elm: ".home6",
+						start: "50%"
+					},
+					item: {
+						elm: '.home6'
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: ".home7"
+					},
+					item: {
+						elm: '.home7'
+					},
+					config: {
+						once: true
+					}
+				});
+				$.xRoll({
+					anchor: {
+						elm: ".home7 .cont .inner .list"
+					},
+					item: {
+						elm: ".home7 .cont .inner .list .item"
+					},
+					tween: {
+						y: "100px",
+						stagger: 0.8,
+						duration: 2
+					},
+					config: {
+						once: true
+					}
+				});
+			});
+		</script>
+		<!-- endinject -->
+
+		<div class="x-footer">
+			<div class="home-wrap">
+				<div class="cont">
+					<div class="logo logo_footer"><a href="/">
+							<img src="/Uploads/Picture/2024/05/14/s664366ecb2d5d.png" alt="" title="" class="i">
+						</a></div>
+					<div class="unit">
+						<div class="info">
+							<div>
+								<div class="list">
+									<div class="item">
+										<div class="tit1"><a href="/guide.html">导览</a></div>
+										<div class="ul">
+											<div class="li"><a href="/guide#kfsj">开放时间</a></div>
+											<div class="li"><a href="#kfgg">参观须知</a></div>
+											<div class="li"><a href="/guide#jtlx">交通路线</a></div>
+											<div class="li"><a href="/guide#dsxl">导赏线路</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/service.html">服务</a></div>
+										<div class="ul">
+											<div class="li"><a href="/service#sbss">综合服务</a></div>
+											<div class="li"><a href="/service#zyzfw">志愿者服务</a></div>
+											<div class="li"><a href="/service#wcfw">纪念品</a></div>
+											<div class="li"><a href="/service#yzl">云展览</a></div>
+											<div class="li"><a href="/service#yhbz">运河壁纸</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/fractal/basic_display.html">展览</a></div>
+										<div class="ul">
+											<div class="li"><a href="/fractal/basic_display.html">基本陈列</a></div>
+											<div class="li"><a href="/ztzl.html">专题展览</a></div>
+											<div class="li"><a href="/lszl.html">临时展览</a></div>
+											<div class="li"><a href="/kfzsq.html">开放展示区</a></div>
+											<div class="li"><a href="/yiwang.html">以往展览</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/wwyj.html">文物研究</a></div>
+										<div class="ul">
+											<div class="li"><a href="/wwyj#zpcl">精品陈列</a></div>
+											<div class="li"><a href="/wwyj#wwzj">文物征集</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/activity.html">主题活动</a></div>
+										<div class="ul">
+											<div class="li"><a href="/activity#hdjs">活动介绍</a></div>
+											<div class="li"><a href="/activity#hdyy">活动预约</a></div>
+											<div class="li"><a href="/activity#sjlb">社教活动</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/partyBuilding.html">党建</a></div>
+										<div class="ul">
+											<div class="li"><a href="/zsjzyjh.html">学习资料</a></div>
+											<div class="li"><a href="/djdt.html">党建动态</a></div>
+											<div class="li"><a href="/dwgk.html">党务公开</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/consulting.html">资讯</a></div>
+										<div class="ul">
+											<div class="li"><a href="/consulting#xwdt">新闻动态</a></div>
+											<div class="li"><a href="/consulting#tzgg">通知公告</a></div>
+											<div class="li"><a href="/consulting#spzx">视频中心</a></div>
+										</div>
+									</div>
+									<div class="item">
+										<div class="tit1"><a href="/aboutUs.html">关于我们</a></div>
+										<div class="ul">
+											<div class="li"><a href="/aboutUs#ygjs">博物馆介绍</a></div>
+											<div class="li"><a href="/aboutUs#lxwm">联系我们</a></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<style>
+							.x-footer .desc .widget-area-edit-btn {
+								top: -32px !important;
+							}
+						</style>
+						<div class="desc ">
+							<div class="text"></div>
+						</div>
+						<div class="ftbj">
+							<div class="sydw-icon">
+								<script
+									type="text/javascript">document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript  src='https://dcs.conac.cn/js/nis/11/00/00/e5649c5a90db0b3eecbfc56d7e7866e2/121100004006871636-20007795.js' type='text/javascript'%3E%3C/script%3E"));</script>
+							</div>
+							<style>
+								.x-footer .ftbj .ul .widget-area-edit-btn {
+									left: -112px !important;
+								}
+							</style>
+							<div class="ul">
+								<div class="li"><a style='cursor: default;'>版权所有</a></div>
+								<div class="li"><a style='cursor: default;'>隐私条款</a></div>
+								<div class="li"><a style='cursor: default;'>法律声明</a></div>
+							</div>
+							<div class="txt">
+								<span>Copyright © 2023 北京大运河博物馆 版权所有 </span>
+
+								<span><a href="http://beian.miit.gov.cn/" target="_blank"> 京ICP备08104805号-3</a></span>
+
+							</div>
+
+							<div class="ftcreat">
+								<div><a href="http://www.fractal-technology.com" target="_blank">网站建设</a>：<a
+										href="http://www.fractal-technology.com" target="_blank">北京分形科技</a></div>
+
+								<div class="share-mod">
+									<div class="share-box">
+										<a href="#" class="share-item suds-mod xicon xicon-wx">
+											<div class="suds-pop at-t">
+												<div class="code"></div>
+											</div>
+										</a>
+										<a href="#" class="share-item xicon xicon-wb" title="分享到新浪微博"></a>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+			<div class="img"><img src="/Uploads/Picture/2024/05/14/s6642d0fc292d3.png" alt="" title=""></div>
+		</div>
+	</div>
+</body>
+</html>

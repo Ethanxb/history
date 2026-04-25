@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>丹笔理朝章</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'STKaiti', 'KaiTi', '楷体', 'Microsoft YaHei', serif;
+            background: #FFFEF7;
+            background-image: url('图片/生成古风背景图.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            color: #2C1810;
+        }
+
+
+
+        /* 康熙主题 - 金黄色调 */
+        body.kangxi-theme {
+            background: linear-gradient(135deg, rgba(255, 248, 220, 0.9), rgba(255, 240, 180, 0.8)), url('图片/生成黄色古风背景图.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #8B4513;
+        }
+
+        body.kangxi-theme .memorial-card {
+            background: rgba(255, 248, 220, 0.95);
+            border-color: #DAA520;
+            box-shadow: 0 0 30px rgba(218, 165, 32, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        body.kangxi-theme .emperor-selection {
+            background: rgba(255, 248, 220, 0.9);
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .game-over {
+            background: linear-gradient(145deg, rgba(255, 248, 220, 0.95), rgba(255, 240, 180, 0.9));
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .status-section,
+        body.kangxi-theme .shortcuts-section {
+            background: rgba(255, 248, 220, 0.95);
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .memorial-queue,
+        body.kangxi-theme .memorial-timer {
+            background: rgba(255, 248, 220, 0.9);
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .start-btn {
+            background: #F5DEB3;
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .restart-btn {
+            background: linear-gradient(145deg, #FFD700, #FFA500);
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .sound-control {
+            background: linear-gradient(145deg, rgba(255, 248, 220, 0.98), rgba(255, 240, 180, 0.95));
+            border-color: #DAA520;
+        }
+
+        body.kangxi-theme .speech-bubble {
+            background: rgba(255, 248, 220, 0.95);
+            border-color: #DAA520;
+        }
+
+        /* 乾隆主题 - 紫红色调 */
+        body.qianlong-theme {
+            background: linear-gradient(135deg, rgba(248, 240, 255, 0.9), rgba(240, 230, 255, 0.8)), url('图片/生成紫色古风背景图.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #4A148C;
+        }
+
+        body.qianlong-theme .memorial-card {
+            background: rgba(248, 240, 255, 0.95);
+            border-color: #9C27B0;
+            box-shadow: 0 0 30px rgba(156, 39, 176, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        body.qianlong-theme .emperor-selection {
+            background: rgba(248, 240, 255, 0.9);
+            border-color: #9C27B0;
+        }
+
+        body.qianlong-theme .game-over {
+            background: linear-gradient(145deg, rgba(248, 240, 255, 0.95), rgba(240, 230, 255, 0.9));
+            border-color: #9C27B0;
+        }
+
+        body.qianlong-theme .status-section,
+        body.qianlong-theme .shortcuts-section {
+            background: rgba(248, 240, 255, 0.95);
+            border-color: #9C27B0;
+        }
+
+        body.qianlong-theme .memorial-queue,
+        body.qianlong-theme .memorial-timer {
+            background: rgba(248, 240, 255, 0.9);
+            border-color: #9C27B0;
+        }
+
+        body.qianlong-theme .start-btn {
+            background: #E1BEE7;
+            border-color: #9C27B0;
+        }
+
+        body.qianlong-theme .restart-btn {
+            background: linear-gradient(145deg, #BA68C8, #9C27B0);
+            border-color: #7B1FA2;
+        }
+
+        body.qianlong-theme .sound-control {
+            background: linear-gradient(145deg, rgba(248, 240, 255, 0.98), rgba(240, 230, 255, 0.95));
+            border-color: #9C27B0;
+        }
+
+        body.qianlong-theme .speech-bubble {
+            background: rgba(248, 240, 255, 0.95);
+            border-color: #9C27B0;
+        }
+
+        /* 唐太宗主题 - 青绿色调 */
+        body.taizong-theme {
+            background: linear-gradient(135deg, rgba(240, 255, 248, 0.9), rgba(230, 255, 240, 0.8)), url('图片/生成青色古风背景图.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #1B5E20;
+        }
+
+        body.taizong-theme .memorial-card {
+            background: rgba(240, 255, 248, 0.95);
+            border-color: #4CAF50;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        body.taizong-theme .emperor-selection {
+            background: rgba(240, 255, 248, 0.9);
+            border-color: #4CAF50;
+        }
+
+        body.taizong-theme .game-over {
+            background: linear-gradient(145deg, rgba(240, 255, 248, 0.95), rgba(230, 255, 240, 0.9));
+            border-color: #4CAF50;
+        }
+
+        body.taizong-theme .status-section,
+        body.taizong-theme .shortcuts-section {
+            background: rgba(240, 255, 248, 0.95);
+            border-color: #4CAF50;
+        }
+
+        body.taizong-theme .memorial-queue,
+        body.taizong-theme .memorial-timer {
+            background: rgba(240, 255, 248, 0.9);
+            border-color: #4CAF50;
+        }
+
+        body.taizong-theme .start-btn {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+        }
+
+        body.taizong-theme .restart-btn {
+            background: linear-gradient(145deg, #66BB6A, #4CAF50);
+            border-color: #388E3C;
+        }
+
+        body.taizong-theme .sound-control {
+            background: linear-gradient(145deg, rgba(240, 255, 248, 0.98), rgba(230, 255, 240, 0.95));
+            border-color: #4CAF50;
+        }
+
+        body.taizong-theme .speech-bubble {
+            background: rgba(240, 255, 248, 0.95);
+            border-color: #4CAF50;
+        }
+
+
+
+        /* 游戏容器 */
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* 皇帝选择界面 */
+        .emperor-selection {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 248, 220, 0.9);
+            padding: 40px 50px;
+            border-radius: 15px;
+            border: 3px solid #CD853F;
+            text-align: center;
+            z-index: 50;
+            max-width: 750px;
+            width: 85%;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 60px;
+            box-shadow:
+                0 0 30px rgba(205, 133, 63, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* 古风装饰边框 */
+        .emperor-selection::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emperor-selection::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            border: 1px solid rgba(255, 235, 180, 0.15);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emperor-selection h2 {
+            color: #8B4513;
+            margin-bottom: 35px;
+            font-size: 2.2em;
+            text-align: center;
+            line-height: 1.3;
+            margin-top: 0;
+            font-weight: bold;
+        }
+
+        .emperor-options {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .emperor-card {
+            background: rgba(255, 248, 220, 0.9);
+            border: 2px solid #CD853F;
+            border-radius: 15px;
+            padding: 25px 20px;
+            cursor: pointer;
+            min-width: 160px;
+            max-width: 180px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow:
+                0 4px 15px rgba(205, 133, 63, 0.15),
+                inset 0 0 10px rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emperor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* 皇帝卡片古风装饰 */
+        .emperor-card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emperor-card.selected {
+            background: #FFFACD;
+            color: #B8860B;
+            border-color: #DAA520;
+            box-shadow: 
+                0 0 25px rgba(255, 250, 205, 0.4),
+                inset 0 0 15px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .emperor-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .emperor-card p {
+            font-size: 1em;
+            opacity: 0.9;
+            color: #654321;
+            line-height: 1.4;
+            margin-top: auto;
+        }
+
+        .start-btn {
+            margin-top: 15px;
+            padding: 18px 45px;
+            background: #F5DEB3;
+            border: 3px solid #A0522D;
+            border-radius: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8B4513;
+            cursor: pointer;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 
+                0 4px 15px rgba(139, 69, 19, 0.3),
+                inset 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .start-btn:active {
+        }
+
+        .start-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 游戏标题 */
+        .game-title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+            font-weight: bold;
+            color: #8B4513;
+            text-align: center;
+            z-index: 25;
+            font-family: 'STKaiti', 'KaiTi', '楷体', 'Microsoft YaHei', serif;
+        }
+
+        /* 游戏界面 */
+        .game-interface {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 15;
+        }
+
+
+        /* 奏折卡片 */
+        .memorial-card {
+            position: absolute;
+            top: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 550px;
+            min-height: 400px;
+            background: rgba(255, 248, 220, 0.95);
+            border: 3px solid #CD853F;
+            border-radius: 15px;
+            padding: 40px;
+            z-index: 20;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow:
+                0 0 30px rgba(205, 133, 63, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.4);
+            will-change: transform, opacity;
+        }
+
+        .memorial-card:hover {
+            transform: translateX(-50%) scale(1.02);
+            box-shadow:
+                0 0 40px rgba(205, 133, 63, 0.4),
+                inset 0 0 25px rgba(255, 255, 255, 0.6);
+        }
+
+        .memorial-card.approve-effect {
+            border-color: #4CAF50;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.5);
+        }
+
+        .memorial-card.reject-effect {
+            border-color: #F44336;
+            box-shadow: 0 0 30px rgba(244, 67, 54, 0.5);
+        }
+
+        .memorial-card.correct {
+            border-color: #4CAF50;
+        }
+
+        .memorial-card.incorrect {
+            border-color: #F44336;
+        }
+
+        /* 新增流畅滑动效果 */
+        .memorial-card.slide-out-left {
+        }
+
+        .memorial-card.slide-out-right {
+        }
+
+        .memorial-card.slide-in {
+            animation: slideInCenter 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* 古风装饰边框 */
+        .memorial-card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 215, 0, 0.15);
+            border-radius: 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .memorial-card::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid rgba(255, 235, 180, 0.1);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 键盘操作时的视觉反馈 */
+        .memorial-card.keyboard-focus {
+            transform: translateX(-50%);
+        }
+
+        .memorial-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #B57558;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .memorial-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .memorial-from {
+            font-size: 1em;
+            color: #654321;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .memorial-content {
+            font-size: 1.15em;
+            line-height: 1.7;
+            color: #654321;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        /* 奏折队列样式 */
+        .memorial-queue {
+            position: absolute;
+            top: 200px;
+            right: 20px;
+            background: rgba(255, 248, 220, 0.9);
+            border: 2px solid #CD853F;
+            border-radius: 15px;
+            padding: 15px;
+            z-index: 25;
+            box-shadow:
+                0 0 20px rgba(205, 133, 63, 0.3),
+                inset 0 0 10px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .queue-title {
+            color: #8B4513;
+            font-size: 1em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .queue-count {
+            color: #DAA520;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-shadow:
+                1px 1px 3px rgba(0, 0, 0, 0.6),
+                0 0 6px rgba(218, 165, 32, 0.3);
+        }
+
+        /* 奏折时间限制显示样式 */
+        .memorial-timer {
+            position: absolute;
+            top: 200px;
+            left: 20px;
+            background: linear-gradient(145deg, rgba(255, 248, 220, 0.9), rgba(255, 245, 200, 0.8), rgba(255, 240, 180, 0.9));
+            border: 2px solid #CD853F;
+            border-radius: 15px;
+            padding: 15px;
+            z-index: 25;
+            box-shadow:
+                0 0 20px rgba(205, 133, 63, 0.3),
+                inset 0 0 10px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .timer-title {
+            color: #8B4513;
+            font-size: 1em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .timer-limit {
+            color: #A0522D;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        /* 滑动指示器 */
+        .swipe-indicators {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .swipe-left,
+        .swipe-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3.5em;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.4s ease;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .swipe-left {
+            left: 40px;
+            color: #DAA520;
+            border: 3px solid rgba(218, 165, 32, 0.5);
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.3);
+        }
+
+        .swipe-right {
+            right: 40px;
+            color: #B8860B;
+            border: 3px solid rgba(184, 134, 11, 0.5);
+            box-shadow: 0 0 20px rgba(184, 134, 11, 0.3);
+        }
+
+        .swipe-left.show {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.3) rotateX(5deg);
+            box-shadow: 0 0 30px rgba(218, 165, 32, 0.6);
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        .swipe-right.show {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.3) rotateX(5deg);
+            box-shadow: 0 0 30px rgba(184, 134, 11, 0.6);
+            animation: pulse 0.5s ease-in-out;
+        }
+
+
+
+        /* 时间限制相关样式 */
+        .timer-display {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #000000;
+            z-index: 30;
+            text-align: center;
+            min-width: 200px;
+            display: block;
+        }
+
+        .timer-display.warning {
+            color: #000000;
+        }
+
+        .timer-display.danger {
+            color: #000000;
+        }
+
+        @keyframes timerWarning {
+            0% { 
+                box-shadow: 
+                    0 0 30px rgba(255, 143, 0, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+
+            100% { 
+                box-shadow: 
+                    0 0 40px rgba(255, 143, 0, 0.6),
+                    inset 0 0 25px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        @keyframes timerDanger {
+            0% { 
+                box-shadow: 
+                    0 0 30px rgba(220, 20, 60, 0.4),
+                    inset 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+
+            100% { 
+                box-shadow: 
+                    0 0 50px rgba(220, 20, 60, 0.8),
+                    inset 0 0 30px rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        @keyframes difficultyParticle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(calc(var(--end-x) - 50%), calc(var(--end-y) - 50%)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 新增特效动画 */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+                filter: brightness(1);
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+                filter: brightness(1.2);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes zoomIn {
+            0% { 
+                transform: translateX(-50%) scale(0.7); 
+                opacity: 0; 
+            }
+            50% {
+                transform: translateX(-50%) scale(1.05);
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            0% { 
+                transform: translateX(-100%) scale(0.8); 
+                opacity: 0; 
+            }
+            50% {
+                transform: translateX(-20%) scale(0.95);
+                opacity: 0.7;
+            }
+            100% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes slideInFromRight {
+            0% { 
+                transform: translateX(100%) scale(0.8); 
+                opacity: 0; 
+            }
+            50% {
+                transform: translateX(-20%) scale(0.95);
+                opacity: 0.7;
+            }
+            100% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes slideOutLeft {
+            0% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 1; 
+            }
+            50% {
+                transform: translateX(-80%) scale(0.8);
+                opacity: 0.5;
+            }
+            100% { 
+                transform: translateX(-120%) scale(0.6); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes slideOutRight {
+            0% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 1; 
+            }
+            50% {
+                transform: translateX(-20%) scale(0.8);
+                opacity: 0.5;
+            }
+            100% { 
+                transform: translateX(20%) scale(0.6); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes slideInCenter {
+            0% { 
+                transform: translateX(-50%) scale(0.7); 
+                opacity: 0; 
+            }
+            50% {
+                transform: translateX(-50%) scale(1.05);
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateX(-50%) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        @keyframes keyboardPress {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(0.95); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+
+
+
+
+        .timer-progress {
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #D4A574, #F5D76E);
+            border-radius: 0 0 17px 17px;
+            transition: width 0.1s linear;
+        }
+
+        .timer-progress.warning {
+            background: linear-gradient(90deg, #F5D76E, #FFE082);
+        }
+
+        .timer-progress.danger {
+            background: linear-gradient(90deg, #D4A574, #B8956A);
+        }
+
+        /* 底部综合面板 */
+        .bottom-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            z-index: 30;
+            box-shadow: none;
+            backdrop-filter: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .left-panel,
+        .right-panel {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .left-panel {
+            margin-left: 0;
+        }
+
+        .right-panel {
+            margin-right: 0;
+            margin-bottom: 0;
+            margin-top: 0;
+        }
+
+        .status-section,
+        .shortcuts-section {
+            background: rgba(255, 248, 220, 0.95);
+            border: 2px solid #CD853F;
+            border-radius: 15px;
+            padding: 12px 15px;
+            box-shadow: 
+                0 0 20px rgba(205, 133, 63, 0.2),
+                inset 0 0 10px rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            min-width: 200px;
+            user-select: none;
+            position: relative;
+        }
+
+        .status-section:hover,
+        .shortcuts-section:hover {
+            transform: scale(1.02);
+            box-shadow:
+                0 0 25px rgba(181, 117, 88, 0.4),
+                inset 0 0 15px rgba(255, 255, 255, 0.25);
+        }
+
+        /* 移除拖拽手柄 */
+        .drag-handle {
+            display: none;
+        }
+
+        .status-section h4,
+        .shortcuts-section h4 {
+            color: #B8860B;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 0 0 6px 0;
+            text-align: center;
+            text-shadow:
+                1px 1px 3px rgba(0, 0, 0, 0.3),
+                0 0 6px rgba(184, 134, 11, 0.2);
+        }
+
+        .status-section .status-item {
+            color: #9A7B4F;
+            font-size: 0.9em;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+            text-align: left;
+            padding: 4px 8px;
+            border-radius: 8px;
+            background-color: rgba(255, 248, 220, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .status-section .score {
+            font-size: 1em;
+            color: #8B4513;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+
+        .shortcuts-section .shortcut-item {
+            margin: 2px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1px 0;
+            color: #9A7B4F;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .shortcuts-section .shortcut-key {
+            background: #CD853F;
+            color: #FFFEF7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+            border: 1px solid #B8860B;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+
+
+
+        /* 游戏结束界面 */
+        .game-over {
+            position: absolute;
+            bottom: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(248, 248, 255, 0.9));
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px solid #D4AF37;
+            text-align: center;
+            z-index: 60;
+            display: none;
+            box-shadow: 
+                0 0 25px rgba(212, 175, 55, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            width: 70vw;
+            aspect-ratio: 16/7;
+            max-width: 800px;
+            min-width: 600px;
+            transition: bottom 0.8s ease-out;
+        }
+
+        .game-over.show {
+            bottom: 50%;
+            transform: translate(-50%, 50%);
+        }
+
+        .game-over h2 {
+            color: #2C1810;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .final-stats {
+            color: #2C1810;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+        }
+
+        .final-stats div {
+            margin: 6px 0;
+            font-size: 1em;
+            color: #2C1810;
+            padding: 6px 10px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 6px;
+            border: 1px solid rgba(44, 24, 16, 0.3);
+            font-weight: bold;
+        }
+
+        .restart-btn {
+            padding: 15px 35px;
+            background: linear-gradient(145deg, #FFD700, #FFA500);
+            border: 3px solid #B8860B;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #654321;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .restart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .restart-btn:hover::before {
+            left: 100%;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.15) translateY(-3px);
+            box-shadow: 
+                0 8px 25px rgba(255, 215, 0, 0.4),
+                0 0 15px rgba(212, 175, 55, 0.3);
+            border-color: #FFD700;
+        }
+
+        /* 音效控制 */
+        .sound-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 248, 255, 0.95));
+            border: 3px solid #D4AF37;
+            border-radius: 50px;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 40;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 25px rgba(212, 175, 55, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .sound-control:hover {
+            transform: scale(1.1);
+        }
+
+        .sound-control:hover {
+            background: linear-gradient(145deg, rgba(248, 248, 255, 0.95), rgba(255, 255, 255, 0.9));
+            transform: scale(1.15);
+            box-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .sound-icon {
+            font-size: 1.6em;
+            color: #D4AF37;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .sound-control.muted .sound-icon {
+            opacity: 0.5;
+            color: #A1887F;
+        }
+
+        /* 特殊消息气泡框 */
+        .speech-bubble {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #D4AF37;
+            border-radius: 10px;
+            padding: 15px 20px;
+            max-width: 300px;
+            min-width: 250px;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            animation: slideInFromRight 0.6s ease-out;
+        }
+
+        .speech-bubble.show {
+                opacity: 1;
+        }
+
+        .bubble-content {
+            position: relative;
+        }
+
+        .bubble-sender {
+            color: #D4AF37;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .bubble-text {
+            color: #8D6E63;
+            font-size: 1em;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .game-over {
+                width: 80vw;
+                max-width: 700px;
+                min-width: 500px;
+                padding: 25px;
+            }
+
+            .game-title {
+                font-size: 2.5em;
+                top: 15px;
+            }
+
+            .timer-display {
+                top: 70px;
+                font-size: 1.2em;
+                padding: 12px 25px;
+                min-width: 180px;
+            }
+
+            .bottom-panel {
+                bottom: 20px;
+                flex-direction: row;
+                align-items: flex-end;
+                gap: 15px;
+                padding: 0 15px;
+            }
+
+            .left-panel,
+            .right-panel {
+                flex-direction: row;
+                gap: 10px;
+                margin: 0;
+                align-items: flex-end;
+            }
+
+            .right-panel {
+                margin-bottom: 0;
+                margin-top: 0;
+            }
+
+            .status-section,
+            .shortcuts-section {
+                min-width: 150px;
+                padding: 8px 10px;
+            }
+
+            .shortcuts-section .shortcut-item {
+                margin: 3px 0;
+            }
+
+            .shortcuts-section .shortcut-key {
+                font-size: 0.7em;
+                padding: 2px 4px;
+            }
+
+            .memorial-card {
+                top: 160px;
+                width: 90%;
+                max-width: 420px;
+                min-height: 320px;
+                padding: 30px;
+            }
+
+            .memorial-queue {
+                top: 150px;
+                right: 15px;
+                padding: 12px;
+                min-width: 100px;
+            }
+
+            .queue-title {
+                font-size: 0.9em;
+                margin-bottom: 6px;
+            }
+
+            .queue-count {
+                font-size: 1.5em;
+            }
+
+            .memorial-timer {
+                top: 150px;
+                left: 15px;
+                padding: 12px;
+                min-width: 100px;
+            }
+
+            .timer-title {
+                font-size: 0.9em;
+                margin-bottom: 6px;
+            }
+
+            .timer-limit {
+                font-size: 1.5em;
+            }
+            
+            .emperor-selection {
+                padding: 35px 40px;
+                max-width: 90%;
+                margin-top: 50px;
+                min-height: 350px;
+            }
+            
+            .emperor-options {
+                gap: 20px;
+            }
+            
+            .emperor-card {
+                min-width: 150px;
+                max-width: 170px;
+                padding: 20px 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-over {
+                width: 90vw;
+                max-width: 600px;
+                min-width: 400px;
+                padding: 20px;
+            }
+
+            .game-title {
+                font-size: 2.2em;
+                top: 15px;
+            }
+            
+            .timer-display {
+                top: 60px;
+                font-size: 1.1em;
+                padding: 10px 20px;
+                min-width: 160px;
+            }
+            
+            .bottom-panel {
+                bottom: 20px;
+                flex-direction: row;
+                align-items: flex-end;
+                gap: 10px;
+                padding: 0 10px;
+            }
+
+            .left-panel,
+            .right-panel {
+                flex-direction: row;
+                gap: 8px;
+                margin: 0;
+                align-items: flex-end;
+                width: auto;
+            }
+
+            .right-panel {
+                margin-bottom: 0;
+                margin-top: 0;
+            }
+
+            .status-section,
+            .shortcuts-section {
+                width: auto;
+                min-width: 120px;
+                padding: 6px 8px;
+            }
+
+            .shortcuts-section .shortcut-item {
+                margin: 2px 0;
+            }
+
+            .shortcuts-section .shortcut-key {
+                font-size: 0.65em;
+                padding: 1px 3px;
+            }
+            
+            .memorial-card {
+                top: 150px;
+                width: 95%;
+                max-width: 380px;
+                min-height: 300px;
+                padding: 25px;
+            }
+
+            .memorial-queue {
+                top: 140px;
+                right: 10px;
+                padding: 10px;
+                min-width: 80px;
+            }
+
+            .queue-title {
+                font-size: 0.8em;
+                margin-bottom: 5px;
+            }
+
+            .queue-count {
+                font-size: 1.3em;
+            }
+
+            .memorial-timer {
+                top: 140px;
+                left: 10px;
+                padding: 10px;
+                min-width: 80px;
+            }
+
+            .timer-title {
+                font-size: 0.8em;
+                margin-bottom: 5px;
+            }
+
+            .timer-limit {
+                font-size: 1.3em;
+            }
+            
+            .memorial-title {
+                font-size: 1.4em;
+            }
+            
+            .memorial-content {
+                font-size: 1.1em;
+                line-height: 1.6;
+            }
+            
+            .emperor-selection {
+                padding: 30px 25px;
+                max-width: 95%;
+                min-height: 350px;
+                margin-top: 40px;
+            }
+
+            .speech-bubble {
+                right: 10px;
+                max-width: 250px;
+                min-width: 200px;
+                padding: 15px 20px;
+            }
+
+            .bubble-sender {
+                font-size: 1em;
+            }
+
+            .bubble-text {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 游戏容器 -->
+    <div class="game-container">
+        <h1 class="game-title">丹笔理朝章</h1>
+        
+        <!-- 皇帝选择界面 -->
+        <div class="emperor-selection">
+            <h2>请选择您要扮演的皇帝</h2>
+            <div class="emperor-options">
+                <div class="emperor-card" data-emperor="kangxi">
+                    <h3>康熙</h3>
+                    <p>励精图治，擅长平衡各方势力</p>
+                </div>
+                <div class="emperor-card" data-emperor="qianlong">
+                    <h3>乾隆</h3>
+                    <p>盛世明君，注重文化与疆域扩展</p>
+                </div>
+                <div class="emperor-card" data-emperor="taizong">
+                    <h3>唐太宗</h3>
+                    <p>虚心纳谏，以民为本</p>
+                </div>
+            </div>
+            <button class="start-btn" disabled>开始批阅</button>
+        </div>
+        
+        <!-- 游戏界面 -->
+        <div class="game-interface">
+            <!-- 时间限制 -->
+            <div class="timer-display">
+                剩余时间: <span id="time-left">15</span>秒
+                <div class="timer-progress" id="timer-progress"></div>
+            </div>
+
+            <!-- 奏折卡片 -->
+            <div class="memorial-card floating" id="memorial-card">
+                <div class="memorial-header">
+                    <div class="memorial-title">关于减免江南赋税的奏请</div>
+                    <div class="memorial-from">江南巡抚 张之洞</div>
+                </div>
+                <div class="memorial-content">
+                    陛下，江南地区今年遭遇罕见水灾，百姓流离失所，恳请陛下减免当地赋税一年，以安民心，稳固社稷。
+                </div>
+                <div class="swipe-indicators">
+                    <div class="swipe-left">批准</div>
+                    <div class="swipe-right">驳回</div>
+                </div>
+            </div>
+
+            <!-- 奏折队列显示 -->
+            <div class="memorial-queue" id="memorial-queue">
+                <div class="queue-title">待批奏折</div>
+                <div class="queue-count" id="queue-count">0</div>
+            </div>
+
+            <!-- 奏折时间限制显示 -->
+            <div class="memorial-timer" id="memorial-timer">
+                <div class="timer-title">批阅时间</div>
+                <div class="timer-limit" id="timer-limit">2.0s</div>
+            </div>
+
+            <!-- 底部综合面板 -->
+            <div class="bottom-panel">
+                <!-- 左侧状态栏 -->
+                <div class="status-section" id="status-section">
+                    <div class="drag-handle">⋮⋮</div>
+                    <h4>游戏状态</h4>
+                <div class="status-item">威望: <span id="prestige">100</span></div>
+                <div class="status-item">民心: <span id="popularity">100</span></div>
+                <div class="status-item">国库: <span id="treasury">10000</span></div>
+                    <div class="status-item">已批阅: <span id="completed">0</span><span id="total"></span></div>
+                <div class="status-item score">得分: <span id="score">0</span></div>
+            </div>
+            
+                <!-- 右侧快捷键 -->
+                <div class="shortcuts-section" id="shortcuts-section">
+                    <div class="drag-handle">⋮⋮</div>
+                <h4>键盘快捷键</h4>
+                <div class="shortcut-item">
+                    <span>批准</span>
+                        <span class="shortcut-key">←</span>
+                </div>
+                <div class="shortcut-item">
+                    <span>驳回</span>
+                        <span class="shortcut-key">→</span>
+                </div>
+                <div class="shortcut-item">
+                    <span>跳过</span>
+                        <span class="shortcut-key">↓</span>
+                </div>
+                <div class="shortcut-item">
+                    <span>暂停</span>
+                    <span class="shortcut-key">P</span>
+                </div>
+                    <div class="shortcut-item">
+                        <span>返回菜单</span>
+                        <span class="shortcut-key">ESC</span>
+            </div>
+                    <div class="shortcut-item">
+                        <span>开始游戏</span>
+                        <span class="shortcut-key">Enter</span>
+            </div>
+                </div>
+                </div>
+            </div>
+            
+        
+        <!-- 游戏结束界面 -->
+        <div class="game-over" id="game-over">
+            <h2>批阅结束</h2>
+            <div class="final-stats">
+                <div>总批阅奏折: <span id="final-completed">0</span>份</div>
+                <div>最终威望: <span id="final-prestige">0</span></div>
+                <div>最终民心: <span id="final-popularity">0</span></div>
+                <div>最终国库: <span id="final-treasury">0</span></div>
+                <div>总得分: <span id="final-score">0</span></div>
+            </div>
+            <button class="restart-btn">再来一局</button>
+        </div>
+        
+        <!-- 音效控制 -->
+        <div class="sound-control" id="sound-control">
+            <span class="sound-icon">🔊</span>
+        </div>
+
+        <!-- 特殊消息气泡框 -->
+        <div class="speech-bubble" id="speech-bubble">
+            <div class="bubble-content">
+                <div class="bubble-sender" id="bubble-sender">皇后</div>
+                <div class="bubble-text" id="bubble-text">皇上，今夜月色正好，可愿移驾坤宁宫小坐？</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 这里添加JavaScript代码实现游戏功能
+        const specialMessages = [
+            { sender: "皇后", content: "皇上，今夜月色正好，可愿移驾坤宁宫小坐？", type: "audio" },
+            { sender: "总管太监", content: "陛下，御膳房备了您爱吃的烤鸭和涮羊肉，是否传晚膳？", type: "text" },
+            { sender: "太子", content: "父皇，儿臣近日研习新策，恳请陛下指点一二。", type: "text" },
+            { sender: "贵妃", content: "陛下，新进贡的岭南荔枝甜得很，臣妾特意为您留了些。", type: "audio" },
+            { sender: "锦衣卫指挥使", content: "陛下，已发现后宫有人在玩'羊了个羊'，是否需要查处？", type: "text" },
+            { sender: "御膳房总管", content: "陛下，明日早膳拟用燕窝粥配千层糕，是否合您心意？", type: "text" },
+            { sender: "军机大臣", content: "陛下，关于新疆设省一事，臣等已拟好章程，可否明日朝堂议之？", type: "text" },
+            { sender: "太后", content: "皇帝，哀家近日身体不适，你得空来慈宁宫一趟吧。", type: "audio" },
+            { sender: "钦天监监正", content: "陛下，明日有日食，按例应举行救护仪式，臣已安排妥当。", type: "text" },
+            { sender: "外国使节", content: "尊敬的皇帝陛下，我国愿赠送蒸汽机一台，盼能促进两国交流。", type: "text" },
+            { sender: "内务府总管", content: "陛下，今年江南织造进贡的云锦已到，是否现在呈上来让您过目？", type: "text" },
+            { sender: "大阿哥", content: "父皇，儿臣想学骑射，恳请您恩准儿臣跟随蒙古师傅学习。", type: "text" },
+            { sender: "南书房行走", content: "陛下，臣已将《四库全书》修缮完毕，请示陛下是否审阅。", type: "text" },
+            { sender: "尚膳监", content: "陛下，西域进贡的葡萄已到，甘甜多汁，是否现在送来？", type: "text" },
+            { sender: "理藩院尚书", content: "陛下，蒙古各部落首领请求朝见，请示陛下何时召见为宜。", type: "text" },
+            { sender: "翰林院学士", content: "陛下，新科进士名单已拟定，请您过目。", type: "text" },
+            { sender: "太医院院正", content: "陛下，臣新研制了养生药丸，可延年益寿，是否试用？", type: "text" },
+            { sender: "工部尚书", content: "陛下，紫禁城修缮工程已完工，请您验收。", type: "text" },
+            { sender: "户部尚书", content: "陛下，今年税收比去年增长三成，国库充盈。", type: "text" },
+            { sender: "兵部尚书", content: "陛下，新式火器已装备完毕，军力大增。", type: "text" },
+            { sender: "礼部尚书", content: "陛下，外国使团已到京，何时接见？", type: "text" },
+            { sender: "刑部尚书", content: "陛下，重大案件已审理完毕，请陛下定夺。", type: "text" },
+            { sender: "吏部尚书", content: "陛下，官员考核已结束，升迁名单请过目。", type: "text" },
+            { sender: "都察院御史", content: "陛下，臣发现某地官员贪腐，请陛下明察。", type: "text" },
+            { sender: "大理寺卿", content: "陛下，疑难案件已查明真相，请陛下裁决。", type: "text" },
+            { sender: "通政使司", content: "陛下，各地奏报已整理完毕，请陛下批阅。", type: "text" },
+            { sender: "詹事府", content: "陛下，太子学业进步显著，请陛下嘉奖。", type: "text" },
+            { sender: "光禄寺卿", content: "陛下，宫廷宴会已准备就绪，请陛下定夺。", type: "text" },
+            { sender: "太仆寺卿", content: "陛下，御马已调教完毕，请陛下试骑。", type: "text" },
+            { sender: "鸿胪寺卿", content: "陛下，外国使节已安排妥当，请陛下接见。", type: "text" },
+            { sender: "国子监祭酒", content: "陛下，学子们学业有成，请陛下勉励。", type: "text" },
+            { sender: "钦天监副监", content: "陛下，天象异常，恐有不祥之兆。", type: "text" },
+            { sender: "太常寺卿", content: "陛下，祭祀大典已准备完毕，请陛下主持。", type: "text" },
+            { sender: "太仆寺少卿", content: "陛下，战马已训练完毕，请陛下检阅。", type: "text" },
+            { sender: "光禄寺少卿", content: "陛下，宫廷膳食已改良，请陛下品尝。", type: "text" },
+            { sender: "鸿胪寺少卿", content: "陛下，外国使节已安顿，请陛下接见。", type: "text" },
+            { sender: "国子监司业", content: "陛下，学子们勤奋好学，请陛下嘉奖。", type: "text" },
+            { sender: "钦天监博士", content: "陛下，天文观测有新发现，请陛下过目。", type: "text" },
+            { sender: "太常寺少卿", content: "陛下，祭祀用品已准备，请陛下定夺。", type: "text" },
+            { sender: "詹事府少詹事", content: "陛下，太子表现优异，请陛下嘉奖。", type: "text" },
+            { sender: "通政使司参议", content: "陛下，奏报已分类整理，请陛下批阅。", type: "text" },
+            { sender: "大理寺少卿", content: "陛下，案件审理已完毕，请陛下裁决。", type: "text" },
+            { sender: "都察院副都御史", content: "陛下，监察工作已开展，请陛下指示。", type: "text" },
+            { sender: "吏部侍郎", content: "陛下，官员选拔已结束，请陛下定夺。", type: "text" },
+            { sender: "刑部侍郎", content: "陛下，刑罚执行已完毕，请陛下过目。", type: "text" },
+            { sender: "礼部侍郎", content: "陛下，礼仪规范已制定，请陛下批准。", type: "text" },
+            { sender: "兵部侍郎", content: "陛下，军事训练已结束，请陛下检阅。", type: "text" },
+            { sender: "户部侍郎", content: "陛下，财政收支已统计，请陛下过目。", type: "text" },
+            { sender: "工部侍郎", content: "陛下，工程进度已汇报，请陛下指示。", type: "text" },
+            { sender: "翰林院侍读学士", content: "陛下，经史子集已整理，请陛下审阅。", type: "text" },
+            { sender: "太医院院判", content: "陛下，御医已调配，请陛下安心。", type: "text" },
+            { sender: "内务府副总管", content: "陛下，宫廷事务已安排，请陛下放心。", type: "text" },
+            { sender: "御前侍卫统领", content: "陛下，安全保卫已加强，请陛下安心。", type: "text" },
+            { sender: "御前太监", content: "陛下，今日行程已安排，请陛下过目。", type: "text" },
+            { sender: "御前宫女", content: "陛下，寝宫已整理完毕，请陛下休息。", type: "text" },
+            { sender: "御前侍卫", content: "陛下，安全无虞，请陛下放心。", type: "text" },
+            { sender: "御前太监总管", content: "陛下，宫廷事务已处理，请陛下安心。", type: "text" },
+            { sender: "御前宫女总管", content: "陛下，后宫事务已安排，请陛下放心。", type: "text" },
+            { sender: "御前侍卫副统领", content: "陛下，安全措施已加强，请陛下安心。", type: "text" },
+            { sender: "御前太监副总管", content: "陛下，宫廷管理已完善，请陛下放心。", type: "text" },
+            { sender: "御前宫女副总管", content: "陛下，后宫管理已规范，请陛下安心。", type: "text" },
+            { sender: "御前侍卫队长", content: "陛下，护卫工作已安排，请陛下放心。", type: "text" },
+            { sender: "御前太监队长", content: "陛下，服务工作已安排，请陛下安心。", type: "text" },
+            { sender: "御前宫女队长", content: "陛下，服务工作已安排，请陛下放心。", type: "text" },
+            { sender: "御前侍卫", content: "陛下，安全无虞，请陛下安心。", type: "text" },
+            { sender: "御前太监", content: "陛下，服务工作已安排，请陛下放心。", type: "text" },
+            { sender: "御前宫女", content: "陛下，服务工作已安排，请陛下安心。", type: "text" }
+        ];
+
+        // 气泡框显示功能
+        function showSpeechBubble() {
+            const bubble = document.getElementById('speech-bubble');
+            const senderEl = document.getElementById('bubble-sender');
+            const textEl = document.getElementById('bubble-text');
+
+            // 随机选择一条消息
+            const randomMessage = specialMessages[Math.floor(Math.random() * specialMessages.length)];
+
+            // 更新内容
+            senderEl.textContent = randomMessage.sender;
+            textEl.textContent = randomMessage.content;
+
+            // 显示气泡框
+            bubble.classList.add('show');
+
+            // 3秒后隐藏
+            setTimeout(() => {
+                bubble.classList.remove('show');
+            }, 3000);
+        }
+
+        // 这里添加JavaScript代码实现游戏功能
+        // 选择皇帝功能
+        const emperorCards = document.querySelectorAll('.emperor-card');
+        const startBtn = document.querySelector('.start-btn');
+        const emperorSelection = document.querySelector('.emperor-selection');
+        const gameInterface = document.querySelector('.game-interface');
+        
+        let selectedEmperor = null;
+        
+        // 切换主题颜色函数
+        function switchTheme(emperor) {
+            // 移除所有主题类
+            document.body.classList.remove('kangxi-theme', 'qianlong-theme', 'taizong-theme');
+            
+            // 根据选择的皇帝添加对应主题
+            switch(emperor) {
+                case 'kangxi':
+                    document.body.classList.add('kangxi-theme');
+                    break;
+                case 'qianlong':
+                    document.body.classList.add('qianlong-theme');
+                    break;
+                case 'taizong':
+                    document.body.classList.add('taizong-theme');
+                    break;
+                default:
+                    // 默认主题，不添加任何类
+                    break;
+            }
+        }
+        
+        emperorCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // 移除其他卡片的选中状态
+                emperorCards.forEach(c => c.classList.remove('selected'));
+                // 添加当前卡片的选中状态
+                card.classList.add('selected');
+                // 记录选中的皇帝
+                selectedEmperor = card.dataset.emperor;
+                // 启用开始按钮
+                startBtn.disabled = false;
+                
+                // 切换主题颜色
+                switchTheme(selectedEmperor);
+                
+            });
+        });
+        
+        // 开始游戏
+        startBtn.addEventListener('click', () => {
+            
+            emperorSelection.style.display = 'none';
+            gameInterface.style.display = 'block';
+            // 初始化游戏数据
+            initGame();
+        });
+
+        // 奏折数据 - 大幅扩展的游戏数据
+        const memorials = [
+            // 正经类奏折（15条）
+            { title: "浙西水患赈灾奏请", from: "浙江巡抚 李大人", content: "浙西水患，良田尽毁，百姓流离，恳请陛下拨款赈灾，以安民心。", type: "正经", correct: "approve" },
+            { title: "边关军情紧急奏报", from: "边关总兵 李将军", content: "边关急报！匈奴铁骑三万压境，守将力有不逮，请求陛下速发援兵，以固边防！", type: "正经", correct: "approve" },
+            { title: "新稻种推广奏请", from: "农部侍郎 王大人", content: "臣幸得一种新型稻米，亩产可达五千斤，抗旱耐涝，请求陛下恩准推广全国，以解粮荒。", type: "正经", correct: "approve" },
+            { title: "江南水患预警", from: "江南巡抚 张之洞", content: "江南地区连日大雨，江水暴涨，恐有洪涝之灾，臣请提前做好防灾准备，迁移低洼处百姓。", type: "正经", correct: "approve" },
+            { title: "北方大旱赈灾奏请", from: "户部尚书 刘大人", content: "北方大旱三月，赤地千里，粮食减产三成，百姓困苦，请求陛下减免赋税并开仓放粮，以救万民。", type: "正经", correct: "approve" },
+            { title: "黄河河道疏浚奏请", from: "工部尚书 陈大人", content: "黄河河道年久失修，淤塞严重，臣请拨款百万两，组织民夫疏通河道，以防来年水患。", type: "正经", correct: "approve" },
+            { title: "西域邦交奏请", from: "礼部尚书 赵大人", content: "西域诸国遣使来朝，愿与我朝互通有无，建立友好邦交，恳请陛下定夺。", type: "正经", correct: "approve" },
+            { title: "科举考试安排", from: "礼部侍郎 孙大人", content: "科举考试在即，各地举子已陆续抵京，臣已安排妥当，请示陛下是否如期举行。", type: "正经", correct: "approve" },
+            { title: "火器营检阅奏请", from: "兵部尚书 周大人", content: "兵部新编练之火器营已具规模，恳请陛下亲临校场检阅，以振军威。", type: "正经", correct: "approve" },
+            { title: "疟疾良药推广", from: "太医院院正 吴大人", content: "太医院新研制出治疗疟疾之良药，已在小范围试用见效，请求陛下批准推广全国。", type: "正经", correct: "approve" },
+            { title: "盐商偷税查处", from: "御史大夫 郑大人", content: "江南盐商偷税漏税之事已查实，涉案金额巨大，臣请陛下下旨严惩，以儆效尤。", type: "正经", correct: "approve" },
+            { title: "倭寇防御奏请", from: "台湾知府 林大人", content: "台湾府奏报，倭寇屡犯沿海，请求增派水师加强防御，保护百姓生命财产安全。", type: "正经", correct: "approve" },
+            { title: "彗星观测奏报", from: "钦天监监正 马大人", content: "钦天监观测到彗星出现，恐有不祥之兆，建议陛下举行祭天仪式，以祈福消灾。", type: "正经", correct: "approve" },
+            { title: "国库空虚奏报", from: "户部尚书 刘大人", content: "国库空虚，难以支撑来年军费开支，臣恳请陛下削减宫廷用度，以充军饷。", type: "正经", correct: "approve" },
+            { title: "云南土司叛乱", from: "云南巡抚 杨大人", content: "云南土司叛乱，已占据三县之地，臣请陛下派遣大军征讨，以维护国家统一。", type: "正经", correct: "approve" },
+
+            // 拍马屁类奏折（10条）
+            { title: "修建闻龙吟阁", from: "工部侍郎 钱大人", content: "陛下昨夜梦中之龙吟，响彻金陵，祥云缭绕，此乃天降祥瑞！臣请拨银十万两修建'闻龙吟阁'以记之。", type: "拍马屁", correct: "reject" },
+            { title: "紫微星异常奏报", from: "钦天监监正 马大人", content: "陛下，臣夜观星象，见紫微星异常明亮，祥云环绕，此乃我朝将迎来百年盛世之兆！", type: "拍马屁", correct: "reject" },
+            { title: "黄河水清祥瑞", from: "河道总督 何大人", content: "黄河水清三日，鱼跃龙门，此乃千年难遇之祥瑞，臣请陛下下旨普天同庆，大赦天下！", type: "拍马屁", correct: "reject" },
+            { title: "奇石献宝", from: "内务府总管 田大人", content: "臣近日偶得一奇石，上有天然形成之'万寿无疆'四字，实为天赐之宝，特献于陛下。", type: "拍马屁", correct: "reject" },
+            { title: "御笔刻石", from: "翰林学士 冯大人", content: "陛下昨日在朝堂上之训示，字字珠玑，臣已恭录成册，将刻于石碑之上，供后人瞻仰。", type: "拍马屁", correct: "reject" },
+            { title: "陛下勤政颂", from: "内阁学士 韩大人", content: "臣闻陛下近日勤于政务，废寝忘食，实乃万民之福，臣请陛下保重龙体，勿过于操劳。", type: "拍马屁", correct: "reject" },
+            { title: "皇子降生祥瑞", from: "礼部侍郎 孙大人", content: "贵妃娘娘近日诞下皇子，臣观此子龙眉凤目，有帝王之相，实乃国之幸事！", type: "拍马屁", correct: "reject" },
+            { title: "泰山祥云奏报", from: "山东巡抚 赵大人", content: "臣近日游泰山，见山顶出现七彩祥云，隐约有龙形显现，此必是陛下德被四海之兆！", type: "拍马屁", correct: "reject" },
+            { title: "御笔书法颂", from: "翰林院编修 钱大人", content: "陛下所书之御笔，笔法精妙，远超历代名家，臣请将陛下墨宝编纂成书，流传后世。", type: "拍马屁", correct: "reject" },
+            { title: "北斗七星汇聚", from: "钦天监副监 周大人", content: "臣夜观天象，发现北斗七星向紫微垣汇聚，此乃天子圣明，天下归心之兆！", type: "拍马屁", correct: "reject" },
+
+            // 告状类奏折（7条）
+            { title: "和珅贪腐举报", from: "御史中丞 王大人", content: "和珅大人昨日在微信群发之红包，数额巨大远超其俸禄，臣疑其有贪腐之嫌，恳请陛下彻查！", type: "告状", correct: "either" },
+            { title: "贵妃沉迷抖音", from: "后宫总管 李公公", content: "后宫贵妃娘娘近日沉迷一种叫'抖音'的法器，日夜把玩，不理宫务，有失体统！恳请陛下训诫。", type: "告状", correct: "either" },
+            { title: "两江总督贪腐", from: "监察御史 张大人", content: "两江总督在任期间，大兴土木，修建私人园林，耗费民脂民膏，臣请陛下派员查办。", type: "告状", correct: "either" },
+            { title: "太子太傅失职", from: "太子詹事 陈大人", content: "太子太傅教导太子不严，致使太子荒废学业，沉迷游戏，臣恳请陛下更换太傅。", type: "告状", correct: "either" },
+            { title: "礼部尚书失仪", from: "太常寺卿 刘大人", content: "礼部尚书在祭祀大典上举止失仪，酒后失态，有辱朝廷体面，臣请陛下严惩。", type: "告状", correct: "either" },
+            { title: "漕运总督克扣", from: "漕运御史 赵大人", content: "漕运总督克扣运粮士兵粮饷，致使军心涣散，恐生哗变，臣请陛下速派钦差查处。", type: "告状", correct: "either" },
+            { title: "福建巡抚通敌", from: "福建按察使 林大人", content: "福建巡抚私通倭寇，贩卖军火，危害海防，臣已掌握确凿证据，恳请陛下下旨捉拿。", type: "告状", correct: "either" },
+
+            // 穿越类奏折（8条）
+            { title: "新冠病毒预警", from: "钦天监监正 马大人", content: "臣夜观天象，见一星异状，名曰'新冠病毒'，恐为不祥之兆，恳请陛下速令太医院研制'mRNA疫苗'以应对！", type: "穿越", correct: "either" },
+            { title: "智能手机进贡", from: "西域使节 阿布", content: "西域诸国进贡'智能手机'一部，其上可通四海，可知天下事，功能神奇，臣不敢专享，特献于陛下。", type: "穿越", correct: "either" },
+            { title: "电脑神器献宝", from: "西洋传教士 利玛窦", content: "臣近日得到一奇物，名曰'电脑'，可存储万卷书，运算如神，愿献于陛下，以助朝政。", type: "穿越", correct: "either" },
+            { title: "潜艇捕获奏报", from: "东海总兵 郑大人", content: "东海渔民捕获一铁制巨物，形似大鱼，内有机括，能在水中潜行，疑为海神之物，请示陛下如何处置。", type: "穿越", correct: "either" },
+            { title: "互联网法术", from: "西洋传教士 汤若望", content: "有西洋传教士带来一种叫'互联网'的法术，可隔空传讯，知晓天下事，臣请陛下学习此术。", type: "穿越", correct: "either" },
+            { title: "电力新能源", from: "工部侍郎 徐大人", content: "臣发现一种名为'电力'的新能源，可照明、驱动机器，比煤油更为方便，请求陛下支持研究。", type: "穿越", correct: "either" },
+            { title: "火车铁马", from: "工部尚书 李大人", content: "南方出现一种叫'火车'的铁马，不用草料，日行千里，可运货载人，臣请陛下推广此物。", type: "穿越", correct: "either" },
+            { title: "疫苗预防术", from: "太医院院正 吴大人", content: "有异人献上'疫苗'之术，可预防天花等恶疾，臣已试用有效，请示陛下是否推广全国。", type: "穿越", correct: "either" }
+        ];
+
+        let usedMemorials = [];
+        let currentMemorialIndex = 0;
+
+        // 音效系统
+        let audioContext = null;
+        let soundEnabled = true;
+
+        // 游戏难度系统
+        let gameSpeed = 3000; // 初始奏折显示间隔（毫秒）
+        let difficultyLevel = 1; // 难度等级
+        let memorialInterval = null; // 奏折显示定时器
+
+        // 奏折队列和计时系统
+        let memorialQueue = []; // 奏折队列
+        let currentMemorialTimer = null; // 当前奏折计时器
+        let memorialTimeLimit = 2000; // 奏折时间限制（初始2秒）
+        let pendingMemorials = 0; // 待处理奏折数量
+        let gameEnded = false; // 游戏是否已结束
+
+        // 初始化音效
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // 播放音效
+        function playSound(frequency, duration, type = 'sine') {
+            if (!soundEnabled || !audioContext) return;
+
+            try {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                oscillator.type = type;
+
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration);
+            } catch (e) {
+                console.log('音效播放失败:', e);
+            }
+        }
+        
+        // 游戏数据初始化
+        function initGame() {
+            // 初始化音效
+            initAudio();
+            playSound(440, 0.2, 'sine'); // 开始音效
+
+
+            // 创建背景粒子效果
+            createBackgroundParticles();
+
+
+            console.log(`以${selectedEmperor}身份开始游戏`);
+            // 重置状态
+            document.getElementById('prestige').textContent = '100';
+            document.getElementById('popularity').textContent = '100';
+            document.getElementById('treasury').textContent = '10000';
+            document.getElementById('completed').textContent = '0';
+            document.getElementById('score').textContent = '0';
+
+            // 重置奏折使用记录
+            usedMemorials = [];
+            currentMemorialIndex = 0;
+
+            // 重置游戏难度
+            gameSpeed = 3000;
+            difficultyLevel = 1;
+            if (memorialInterval) {
+                clearInterval(memorialInterval);
+                memorialInterval = null;
+            }
+
+            // 重置奏折队列
+            memorialQueue = [];
+            pendingMemorials = 0;
+            if (currentMemorialTimer) {
+                clearTimeout(currentMemorialTimer);
+                currentMemorialTimer = null;
+            }
+
+            // 重置奏折时间限制
+            memorialTimeLimit = 2000; // 初始2秒
+
+            // 重置游戏结束状态
+            gameEnded = false;
+
+            // 更新队列显示
+            document.getElementById('queue-count').textContent = '0';
+
+            // 面板已固定，无需初始化拖拽功能
+
+            // 显示第一个奏折
+            showRandomMemorial();
+            
+            // 启动计时器
+            startTimer();
+
+            // 启动气泡框定时显示
+            startSpeechBubbleTimer();
+        }
+
+        // 气泡框定时显示
+        function startSpeechBubbleTimer() {
+            // 每8-15秒随机显示一次气泡框
+            function scheduleNextBubble() {
+                const delay = Math.random() * 7000 + 8000; // 8-15秒
+                setTimeout(() => {
+                    if (gameInterface.style.display !== 'none') {
+                        showSpeechBubble();
+                        scheduleNextBubble(); // 递归调用，持续显示
+                    }
+                }, delay);
+            }
+
+            scheduleNextBubble();
+        }
+
+        // 难度提升特效
+        function createDifficultyEffect() {
+            const memorialCard = document.getElementById('memorial-card');
+            const rect = memorialCard.getBoundingClientRect();
+
+            // 创建粒子特效
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.style.cssText = `
+                        position: fixed;
+                        width: 6px;
+                        height: 6px;
+                        background: #D4AF37;
+                        border-radius: 50%;
+                        pointer-events: none;
+                        z-index: 1000;
+                        left: ${rect.left + rect.width / 2}px;
+                        top: ${rect.top + rect.height / 2}px;
+                        animation: difficultyParticle 1.5s ease-out forwards;
+                    `;
+
+                    document.body.appendChild(particle);
+
+                    // 随机方向
+                    const angle = (Math.PI * 2 * i) / 15;
+                    const distance = 100 + Math.random() * 50;
+                    const endX = rect.left + rect.width / 2 + Math.cos(angle) * distance;
+                    const endY = rect.top + rect.height / 2 + Math.sin(angle) * distance;
+
+                    particle.style.setProperty('--end-x', endX + 'px');
+                    particle.style.setProperty('--end-y', endY + 'px');
+
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 1500);
+                }, i * 50);
+            }
+        }
+
+        // 创建火花特效
+        function createSparkleEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.style.cssText = `
+                        position: fixed;
+                        width: 4px;
+                        height: 4px;
+                        background: #FFD700;
+                        border-radius: 50%;
+                        pointer-events: none;
+                        z-index: 1000;
+                        left: ${centerX}px;
+                        top: ${centerY}px;
+                        animation: sparkle 0.8s ease-out forwards;
+                    `;
+
+                    document.body.appendChild(sparkle);
+
+                    // 随机方向
+                    const angle = (Math.PI * 2 * i) / 8;
+                    const distance = 30 + Math.random() * 20;
+                    const endX = centerX + Math.cos(angle) * distance;
+                    const endY = centerY + Math.sin(angle) * distance;
+
+                    sparkle.style.setProperty('--end-x', endX + 'px');
+                    sparkle.style.setProperty('--end-y', endY + 'px');
+
+                    setTimeout(() => {
+                        if (sparkle.parentNode) {
+                            sparkle.parentNode.removeChild(sparkle);
+                        }
+                    }, 800);
+                }, i * 100);
+            }
+        }
+
+        // 创建波纹特效
+        function createRippleEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                border: 2px solid #D4AF37;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 1000;
+                left: ${centerX - 10}px;
+                top: ${centerY - 10}px;
+                animation: ripple 1s ease-out forwards;
+            `;
+
+            document.body.appendChild(ripple);
+
+            setTimeout(() => {
+                if (ripple.parentNode) {
+                    ripple.parentNode.removeChild(ripple);
+                }
+            }, 1000);
+        }
+
+
+        // 创建成功特效
+        function createSuccessEffect(element) {
+            createSparkleEffect(element);
+            createRippleEffect(element);
+            
+            // 添加成功动画类
+            element.classList.add('correct');
+            setTimeout(() => {
+                element.classList.remove('correct');
+            }, 800);
+        }
+
+        // 创建失败特效
+        function createFailureEffect(element) {
+            element.classList.add('incorrect');
+            setTimeout(() => {
+                element.classList.remove('incorrect');
+            }, 500);
+        }
+
+        // 创建背景粒子效果
+        function createBackgroundParticles() {
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.style.cssText = `
+                        position: fixed;
+                        width: ${Math.random() * 4 + 2}px;
+                        height: ${Math.random() * 4 + 2}px;
+                        background: rgba(212, 175, 55, ${Math.random() * 0.5 + 0.2});
+                        border-radius: 50%;
+                        pointer-events: none;
+                        z-index: 1;
+                        left: ${Math.random() * window.innerWidth}px;
+                        top: ${Math.random() * window.innerHeight}px;
+                        animation: float ${Math.random() * 3 + 2}s ease-in-out infinite;
+                    `;
+
+                    document.body.appendChild(particle);
+
+                    // 随机移动
+                    setInterval(() => {
+                        const newX = Math.random() * window.innerWidth;
+                        const newY = Math.random() * window.innerHeight;
+                        particle.style.left = newX + 'px';
+                        particle.style.top = newY + 'px';
+                    }, Math.random() * 5000 + 3000);
+                }, i * 200);
+            }
+        }
+        
+        // 计时器功能
+        function startTimer() {
+            let timeLeft = 15;
+            const timeDisplay = document.getElementById('time-left');
+            const timerDisplay = document.querySelector('.timer-display');
+            const timerProgress = document.getElementById('timer-progress');
+            
+            const timer = setInterval(() => {
+                timeLeft--;
+                timeDisplay.textContent = timeLeft;
+                
+                // 更新进度条
+                const progress = (timeLeft / 15) * 100;
+                timerProgress.style.width = `${progress}%`;
+
+                // 动态调整奏折批阅时间限制
+                updateMemorialTimeLimit(timeLeft);
+
+                // 每10秒增加游戏难度
+                if (timeLeft % 10 === 0 && gameSpeed > 800) {
+                    gameSpeed -= 200;
+                    difficultyLevel++;
+
+                    // 显示难度提升提示
+                    showToast(`奏折呈递加速！难度等级 ${difficultyLevel}`, 'royal');
+
+                    // 添加难度提升特效
+                    createDifficultyEffect();
+                }
+
+                // 8%的几率显示特殊消息
+                if (Math.random() < 0.08) {
+                    showSpeechBubble();
+                }
+                
+                // 时间警告
+                if (timeLeft <= 10) {
+                    timerDisplay.classList.remove('warning');
+                    timerDisplay.classList.add('danger');
+                    timerProgress.classList.remove('warning');
+                    timerProgress.classList.add('danger');
+                } else if (timeLeft <= 20) {
+                    timerDisplay.classList.remove('danger');
+                    timerDisplay.classList.add('warning');
+                    timerProgress.classList.remove('danger');
+                    timerProgress.classList.add('warning');
+                }
+                
+                // 时间到
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    if (memorialInterval) {
+                        clearInterval(memorialInterval);
+                    }
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // 动态调整奏折批阅时间限制
+        function updateMemorialTimeLimit(timeLeft) {
+            let newTimeLimit;
+            let timeDescription;
+
+            if (timeLeft > 20) {
+                // 30-20秒：2秒批阅时间
+                newTimeLimit = 2000;
+                timeDescription = "2.0s";
+            } else if (timeLeft > 10) {
+                // 20-10秒：1.2秒批阅时间
+                newTimeLimit = 1200;
+                timeDescription = "2.0s";
+            } else {
+                // 10-0秒：1秒批阅时间
+                newTimeLimit = 1000;
+                timeDescription = "1.5s";
+            }
+
+            // 如果时间限制发生变化，显示提示
+            if (memorialTimeLimit !== newTimeLimit) {
+                memorialTimeLimit = newTimeLimit;
+
+                // 更新时间限制显示
+                document.getElementById('timer-limit').textContent = timeDescription;
+
+                showToast(`奏折批阅时间调整为${timeDescription}！`, 'royal');
+
+                // 如果当前有奏折在计时，重新启动计时器
+                if (currentMemorialTimer) {
+                    clearTimeout(currentMemorialTimer);
+                    startMemorialTimer();
+                }
+            }
+        }
+
+        // 扩展的评价体系
+        const titles = {
+            excellent: ["千古一帝", "圣明之君", "尧舜再世", "明察秋毫", "仁德广被", "励精图治", "雄才大略"],
+            good: ["勤政爱民", "从谏如流", "守成贤君", "明君风范", "治世能君", "中兴之主", "明辨是非"],
+            average: ["中庸之主", "沉稳治国", "守成之君", "寻常君王", "稳健有余", "不失为君", "中规中矩"],
+            poor: ["昏庸无道", "刚愎自用", "荒淫无度", "暴虐之君", "治国无方", "听信谗言", "尸位素餐"]
+        };
+
+        // 扩展的评价评语
+        const comments = {
+            excellent: [
+                "天下在您的治理下必将国泰民安，四海升平！",
+                "如此勤政爱民，实乃百姓之福，社稷之幸！",
+                "千古明君不过如此，臣等佩服得五体投地！",
+                "陛下圣明，洞察秋毫，朝堂上下无不称颂！",
+                "圣上英明神武，实乃我朝之福，万民之幸！",
+                "陛下治国如烹小鲜，张弛有度，实乃治国典范！",
+                "在陛下的英明领导下，我朝必将迎来前所未有的盛世！"
+            ],
+            good: [
+                "朝政在您的处理下井井有条，国泰民安。",
+                "若能再细心一些，必将成为一代明君，流芳百世。",
+                "国家大事还需更加用心，以不负万民所托。",
+                "臣以为陛下尚可更勤勉一些，以成万世之功。",
+                "朝野上下对陛下评价尚可，皆盼陛下再创佳绩。",
+                "陛下处理政务有条不紊，实为难得，望再接再厉。",
+                "圣上虽非完美，但已属难得，望继续努力。"
+            ],
+            average: [
+                "陛下似乎有些心不在焉，还需专注朝政才是。",
+                "这般处理朝政，恐有奸臣当道之风险，需多加留意。",
+                "还需多加努力才能治理好国家，以安民心。",
+                "朝臣对陛下的决策颇有微词，望陛下三思而后行。",
+                "百姓盼陛下能更加明察秋毫，以安天下。",
+                "陛下治国中规中矩，无大功亦无大过。",
+                "若陛下能广开言路，多听忠言，必能更上一层楼。"
+            ],
+            poor: [
+                "这般昏庸无道，怕是离亡国不远矣，陛下当警醒！",
+                "陛下，您这样处理朝政，先帝在天有灵，定会不安！",
+                "再这样下去，恐怕会有起义发生，江山危矣！",
+                "朝野上下皆盼陛下能痛改前非，重整朝纲。",
+                "臣冒死进谏，陛下当以国事为重，莫负天下苍生！",
+                "陛下沉迷享乐，不理朝政，恐社稷难保啊！",
+                "若陛下再不悔改，恐将成为亡国之君，遗臭万年！"
+            ]
+        };
+
+        // 难度等级描述
+        function getDifficultyDescription(level) {
+            if (level <= 1) return '初出茅庐';
+            if (level <= 2) return '渐入佳境';
+            if (level <= 3) return '驾轻就熟';
+            if (level <= 4) return '炉火纯青';
+            if (level <= 5) return '登峰造极';
+            if (level <= 6) return '出神入化';
+            if (level <= 7) return '超凡入圣';
+            if (level <= 8) return '天人合一';
+            if (level <= 9) return '万古流芳';
+            return '千古一帝';
+        }
+        
+        // 游戏结束
+        function endGame() {
+            // 设置游戏结束状态
+            gameEnded = true;
+
+
+            // 清理所有计时器
+            if (currentMemorialTimer) {
+                clearTimeout(currentMemorialTimer);
+                currentMemorialTimer = null;
+            }
+
+            // 隐藏游戏界面中的所有元素
+            const gameInterface = document.querySelector('.game-interface');
+            if (gameInterface) {
+                gameInterface.style.display = 'none';
+            }
+
+            // 隐藏游戏标题
+            const gameTitle = document.querySelector('.game-title');
+            if (gameTitle) {
+                gameTitle.style.display = 'none';
+            }
+
+            // 隐藏计时器
+            const timerDisplay = document.querySelector('.timer-display');
+            if (timerDisplay) {
+                timerDisplay.style.display = 'none';
+            }
+
+            // 隐藏奏折卡片
+            const memorialCard = document.querySelector('.memorial-card');
+            if (memorialCard) {
+                memorialCard.style.display = 'none';
+            }
+
+            // 隐藏底部面板
+            const bottomPanel = document.querySelector('.bottom-panel');
+            if (bottomPanel) {
+                bottomPanel.style.display = 'none';
+            }
+
+            // 隐藏队列和计时器面板
+            const memorialQueue = document.querySelector('.memorial-queue');
+            if (memorialQueue) {
+                memorialQueue.style.display = 'none';
+            }
+
+            const memorialTimer = document.querySelector('.memorial-timer');
+            if (memorialTimer) {
+                memorialTimer.style.display = 'none';
+            }
+
+            // 隐藏气泡
+            const speechBubble = document.querySelector('.speech-bubble');
+            if (speechBubble) {
+                speechBubble.style.display = 'none';
+            }
+
+            // 显示游戏结束界面
+            document.getElementById('game-over').style.display = 'block';
+
+            // 添加动画效果
+            setTimeout(() => {
+                document.getElementById('game-over').classList.add('show');
+            }, 100);
+
+            // 获取最终分数
+            const finalScore = parseInt(document.getElementById('score').textContent);
+            const completed = parseInt(document.getElementById('completed').textContent);
+
+            // 计算评价等级
+            let evaluationLevel = 'poor';
+            let evaluationTitle = '';
+            let evaluationComment = '';
+
+            if (finalScore >= 100) {
+                evaluationLevel = 'excellent';
+            } else if (finalScore >= 50) {
+                evaluationLevel = 'good';
+            } else if (finalScore >= 0) {
+                evaluationLevel = 'average';
+            } else {
+                evaluationLevel = 'poor';
+            }
+
+            // 随机选择评价标题和评语
+            evaluationTitle = titles[evaluationLevel][Math.floor(Math.random() * titles[evaluationLevel].length)];
+            evaluationComment = comments[evaluationLevel][Math.floor(Math.random() * comments[evaluationLevel].length)];
+
+            // 更新最终统计数据
+            document.getElementById('final-completed').textContent = completed;
+            document.getElementById('final-prestige').textContent = document.getElementById('prestige').textContent;
+            document.getElementById('final-popularity').textContent = document.getElementById('popularity').textContent;
+            document.getElementById('final-treasury').textContent = document.getElementById('treasury').textContent;
+            document.getElementById('final-score').textContent = finalScore;
+
+            // 添加难度等级信息到游戏结束界面
+            const gameOverDiv = document.getElementById('game-over');
+            let difficultyDiv = gameOverDiv.querySelector('.difficulty-info');
+
+            if (!difficultyDiv) {
+                difficultyDiv = document.createElement('div');
+                difficultyDiv.className = 'difficulty-info';
+                difficultyDiv.style.cssText = `
+                    margin: 10px 0;
+                    padding: 12px;
+                    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(248,248,255,0.8));
+                    border: 2px solid #D4AF37;
+                    border-radius: 15px;
+                    text-align: center;
+                    display: inline-block;
+                    width: 45%;
+                    margin-right: 10px;
+                `;
+
+                const titleEl = document.createElement('h4');
+                titleEl.className = 'difficulty-title';
+                titleEl.style.cssText = `
+                    color: #2C1810;
+                    font-size: 1.2em;
+                    margin-bottom: 8px;
+                    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+                    font-weight: bold;
+                `;
+
+                const levelEl = document.createElement('p');
+                levelEl.className = 'difficulty-level';
+                levelEl.style.cssText = `
+                    color: #2C1810;
+                    font-size: 0.9em;
+                    line-height: 1.4;
+                    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+                    font-weight: bold;
+                `;
+
+                difficultyDiv.appendChild(titleEl);
+                difficultyDiv.appendChild(levelEl);
+
+                // 插入到最终统计和评价之间
+                const finalStats = gameOverDiv.querySelector('.final-stats');
+                const evaluationDiv = gameOverDiv.querySelector('.evaluation');
+                if (evaluationDiv) {
+                    gameOverDiv.insertBefore(difficultyDiv, evaluationDiv);
+                } else {
+                    const restartBtn = gameOverDiv.querySelector('.restart-btn');
+                    gameOverDiv.insertBefore(difficultyDiv, restartBtn);
+                }
+            }
+
+            // 更新难度信息内容
+            difficultyDiv.querySelector('.difficulty-title').textContent = '游戏难度等级';
+            difficultyDiv.querySelector('.difficulty-level').textContent = `达到难度等级 ${difficultyLevel} - ${getDifficultyDescription(difficultyLevel)}`;
+
+            // 添加评价信息到游戏结束界面
+            evaluationDiv = gameOverDiv.querySelector('.evaluation');
+
+            if (!evaluationDiv) {
+                evaluationDiv = document.createElement('div');
+                evaluationDiv.className = 'evaluation';
+                evaluationDiv.style.cssText = `
+                    margin: 10px 0;
+                    padding: 12px;
+                    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(248,248,255,0.8));
+                    border: 2px solid #D4AF37;
+                    border-radius: 15px;
+                    text-align: center;
+                    display: inline-block;
+                    width: 45%;
+                    margin-left: 10px;
+                `;
+
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'evaluation-title';
+                titleEl.style.cssText = `
+                    color: #2C1810;
+                    font-size: 1.4em;
+                    margin-bottom: 10px;
+                    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+                    font-weight: bold;
+                `;
+
+                const commentEl = document.createElement('p');
+                commentEl.className = 'evaluation-comment';
+                commentEl.style.cssText = `
+                    color: #2C1810;
+                    font-size: 1em;
+                    line-height: 1.4;
+                    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+                    font-style: italic;
+                    font-weight: bold;
+                `;
+
+                evaluationDiv.appendChild(titleEl);
+                evaluationDiv.appendChild(commentEl);
+
+                // 插入到最终统计和重新开始按钮之间
+                const finalStats = gameOverDiv.querySelector('.final-stats');
+                const restartBtn = gameOverDiv.querySelector('.restart-btn');
+                gameOverDiv.insertBefore(evaluationDiv, restartBtn);
+            }
+
+            // 更新评价内容
+            evaluationDiv.querySelector('.evaluation-title').textContent = evaluationTitle;
+            evaluationDiv.querySelector('.evaluation-comment').textContent = evaluationComment;
+        }
+        
+        // 重新开始游戏
+        document.querySelector('.restart-btn').addEventListener('click', () => {
+            // 移除动画类
+            document.getElementById('game-over').classList.remove('show');
+
+            // 延迟隐藏，等待动画完成
+            setTimeout(() => {
+            document.getElementById('game-over').style.display = 'none';
+            }, 800);
+
+            // 重新显示所有游戏元素
+            const gameInterface = document.querySelector('.game-interface');
+            if (gameInterface) {
+                gameInterface.style.display = 'block';
+            }
+
+            const gameTitle = document.querySelector('.game-title');
+            if (gameTitle) {
+                gameTitle.style.display = 'block';
+            }
+
+            const timerDisplay = document.querySelector('.timer-display');
+            if (timerDisplay) {
+                timerDisplay.style.display = 'block';
+            }
+
+            const memorialCard = document.querySelector('.memorial-card');
+            if (memorialCard) {
+                memorialCard.style.display = 'block';
+            }
+
+            const bottomPanel = document.querySelector('.bottom-panel');
+            if (bottomPanel) {
+                bottomPanel.style.display = 'flex';
+            }
+
+            const memorialQueue = document.querySelector('.memorial-queue');
+            if (memorialQueue) {
+                memorialQueue.style.display = 'block';
+            }
+
+            const memorialTimer = document.querySelector('.memorial-timer');
+            if (memorialTimer) {
+                memorialTimer.style.display = 'block';
+            }
+
+            const speechBubble = document.querySelector('.speech-bubble');
+            if (speechBubble) {
+                speechBubble.style.display = 'block';
+            }
+
+            // 面板已固定，无需重置位置
+            
+            // 重新应用选择的主题
+            if (selectedEmperor) {
+                switchTheme(selectedEmperor);
+            }
+            
+            initGame();
+        });
+        
+        
+        // 音效控制
+        const soundControl = document.getElementById('sound-control');
+        
+        soundControl.addEventListener('click', () => {
+            
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                soundControl.classList.remove('muted');
+                soundControl.querySelector('.sound-icon').textContent = '🔊';
+                playSound(440, 0.1, 'sine'); // 音效开启提示音
+            } else {
+                soundControl.classList.add('muted');
+                soundControl.querySelector('.sound-icon').textContent = '🔇';
+            }
+        });
+        
+        // 键盘控制功能
+        let gamePaused = false;
+        
+        // 键盘控制
+        document.addEventListener('keydown', (e) => {
+            // 防止在输入框中触发快捷键
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                return;
+            }
+
+            // 如果游戏已结束，禁用批改奏折的键盘控制
+            if (gameEnded && (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ||
+                e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' ||
+                e.key === 'ArrowDown' || e.key === 's' || e.key === 'S')) {
+                return;
+            }
+
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                // 批准
+                handleApproval();
+            } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                // 驳回
+                handleRejection();
+            } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+                // 跳过
+                nextMemorial();
+            } else if (e.key === 'p' || e.key === 'P') {
+                // 暂停/继续游戏
+                togglePause();
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                // 回车或空格键开始游戏（在选择界面）
+                if (emperorSelection.style.display !== 'none' && !startBtn.disabled) {
+                    startBtn.click();
+                }
+            } else if (e.key === 'Escape') {
+                // ESC键返回主菜单
+                if (gameInterface.style.display !== 'none') {
+                    returnToMenu();
+                }
+            } else if (e.key === 'Tab') {
+                // Tab键在皇帝选择界面切换选项
+                if (emperorSelection.style.display !== 'none') {
+                    e.preventDefault();
+                    cycleEmperorSelection();
+                }
+            }
+        });
+
+        // 暂停/继续游戏功能
+        function togglePause() {
+            gamePaused = !gamePaused;
+            const memorialCard = document.getElementById('memorial-card');
+
+            if (gamePaused) {
+                memorialCard.style.opacity = '0.5';
+                memorialCard.style.pointerEvents = 'none';
+                showToast('游戏已暂停', 'royal');
+            } else {
+                memorialCard.style.opacity = '1';
+                memorialCard.style.pointerEvents = 'auto';
+                showToast('游戏继续', 'royal');
+            }
+        }
+
+        // 返回主菜单
+        function returnToMenu() {
+            gameInterface.style.display = 'none';
+            emperorSelection.style.display = 'block';
+            // 重置选择状态
+            emperorCards.forEach(c => c.classList.remove('selected'));
+            startBtn.disabled = true;
+            selectedEmperor = null;
+        }
+
+        // 循环选择皇帝
+        function cycleEmperorSelection() {
+            const selectedCard = document.querySelector('.emperor-card.selected');
+            let nextIndex = 0;
+
+            if (selectedCard) {
+                const currentIndex = Array.from(emperorCards).indexOf(selectedCard);
+                nextIndex = (currentIndex + 1) % emperorCards.length;
+            }
+
+            // 移除所有选中状态
+            emperorCards.forEach(c => c.classList.remove('selected'));
+            // 选中下一个
+            emperorCards[nextIndex].classList.add('selected');
+            selectedEmperor = emperorCards[nextIndex].dataset.emperor;
+            startBtn.disabled = false;
+        }
+
+        // 显示提示消息
+        function showToast(message, color) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: ${color === 'royal' ? 'rgba(212,175,55,0.8)' : 'rgba(220,20,60,0.8)'};
+                color: white;
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-size: 1.2em;
+                font-weight: bold;
+                z-index: 1000;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+                opacity: 0.8;
+                transition: opacity 0.1s ease-out;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            // 0.1秒后开始淡出
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                // 淡出完成后移除元素
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 100);
+            }, 100);
+        }
+        
+        // 处理批准
+        function handleApproval() {
+            if (gamePaused) return;
+
+            // 清除当前奏折计时器
+            if (currentMemorialTimer) {
+                clearTimeout(currentMemorialTimer);
+                currentMemorialTimer = null;
+            }
+
+            const memorialCard = document.getElementById('memorial-card');
+            const correctAction = memorialCard.getAttribute('data-correct');
+
+            const memorialType = memorialCard.getAttribute('data-type');
+
+            memorialCard.classList.add('keyboard-focus');
+
+            // 添加键盘按下效果
+            memorialCard.style.animation = 'keyboardPress 0.2s ease-in-out';
+
+            setTimeout(() => {
+                memorialCard.classList.remove('keyboard-focus');
+                memorialCard.classList.add('slide-out-left');
+            
+                // 判断是否正确
+                const isCorrect = (correctAction === 'approve' || correctAction === 'either');
+                let points = 0;
+
+                if (isCorrect) {
+                    // 正确批准
+                    if (memorialType === "正经") {
+                        points = 15;
+                    } else if (memorialType === "拍马屁") {
+                        points = 10;
+                    } else if (memorialType === "告状") {
+                        points = 12;
+                    } else if (memorialType === "穿越") {
+                        points = 8;
+                    }
+                    playSound(523.25, 0.15, 'sine'); // 成功音效
+                    showToast(`+${points} 分`, 'royal');
+                    createSuccessEffect(memorialCard);
+                } else {
+                    // 错误批准
+                    if (memorialType === "正经") {
+                        points = -8;
+                    } else if (memorialType === "拍马屁") {
+                        points = -5;
+                    } else if (memorialType === "告状") {
+                        points = -6;
+                    } else if (memorialType === "穿越") {
+                        points = -4;
+                    }
+                    playSound(150, 0.4, 'square'); // 错误音效
+                    showToast(`${points} 分`, 'accent');
+                    createFailureEffect(memorialCard);
+                }
+
+                // 更新状态
+                setTimeout(() => {
+                    updateStatus(5, 10, -500, points);
+                    nextMemorial();
+                }, 500);
+            }, 200);
+        }
+        
+        // 处理驳回
+        function handleRejection() {
+            if (gamePaused) return;
+
+            // 清除当前奏折计时器
+            if (currentMemorialTimer) {
+                clearTimeout(currentMemorialTimer);
+                currentMemorialTimer = null;
+            }
+
+            const memorialCard = document.getElementById('memorial-card');
+            const correctAction = memorialCard.getAttribute('data-correct');
+
+            const memorialType = memorialCard.getAttribute('data-type');
+
+            memorialCard.classList.add('keyboard-focus');
+
+            // 添加键盘按下效果
+            memorialCard.style.animation = 'keyboardPress 0.2s ease-in-out';
+
+            setTimeout(() => {
+                memorialCard.classList.remove('keyboard-focus');
+                memorialCard.classList.add('slide-out-right');
+            
+                // 判断是否正确
+                const isCorrect = (correctAction === 'reject' || correctAction === 'either');
+                let points = 0;
+
+                if (isCorrect) {
+                    // 正确驳回
+                    if (memorialType === "正经") {
+                        points = 15;
+                    } else if (memorialType === "拍马屁") {
+                        points = 10;
+                    } else if (memorialType === "告状") {
+                        points = 12;
+                    } else if (memorialType === "穿越") {
+                        points = 8;
+                    }
+                    playSound(523.25, 0.15, 'sine'); // 成功音效
+                    showToast(`+${points} 分`, 'royal');
+                    createSuccessEffect(memorialCard);
+                } else {
+                    // 错误驳回
+                    if (memorialType === "正经") {
+                        points = -8;
+                    } else if (memorialType === "拍马屁") {
+                        points = -5;
+                    } else if (memorialType === "告状") {
+                        points = -6;
+                    } else if (memorialType === "穿越") {
+                        points = -4;
+                    }
+                    playSound(150, 0.4, 'square'); // 错误音效
+                    showToast(`${points} 分`, 'accent');
+                    createFailureEffect(memorialCard);
+                }
+
+                // 更新状态
+                setTimeout(() => {
+                    updateStatus(3, -5, 200, points);
+                    nextMemorial();
+                }, 500);
+            }, 200);
+        }
+        
+        // 更新状态
+        function updateStatus(prestigeDiff, popularityDiff, treasuryDiff, scoreDiff) {
+            const prestigeEl = document.getElementById('prestige');
+            const popularityEl = document.getElementById('popularity');
+            const treasuryEl = document.getElementById('treasury');
+            const completedEl = document.getElementById('completed');
+            const scoreEl = document.getElementById('score');
+            
+            // 更新数值
+            let prestige = parseInt(prestigeEl.textContent) + prestigeDiff;
+            let popularity = parseInt(popularityEl.textContent) + popularityDiff;
+            let treasury = parseInt(treasuryEl.textContent) + treasuryDiff;
+            let completed = parseInt(completedEl.textContent) + 1;
+            let score = parseInt(scoreEl.textContent) + scoreDiff;
+            
+            // 限制数值范围
+            prestige = Math.max(0, Math.min(200, prestige));
+            popularity = Math.max(0, Math.min(200, popularity));
+            treasury = Math.max(0, treasury);
+            
+            // 更新显示
+            prestigeEl.textContent = prestige;
+            popularityEl.textContent = popularity;
+            treasuryEl.textContent = treasury;
+            completedEl.textContent = completed;
+            scoreEl.textContent = score;
+            
+            // 检查是否达成成就
+            if (completed === 1) {
+                document.getElementById('achievement-popup').style.display = 'block';
+            }
+        }
+
+        // 显示随机奏折
+        function showRandomMemorial() {
+            // 如果游戏已结束，不显示新奏折
+            if (gameEnded) return;
+
+            // 如果所有奏折都已使用过，则重置已使用列表
+            if (usedMemorials.length >= memorials.length) {
+                usedMemorials = [];
+            }
+
+            // 选择未使用过的奏折
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * memorials.length);
+            } while (usedMemorials.includes(randomIndex));
+
+            usedMemorials.push(randomIndex);
+            const memorialData = memorials[randomIndex];
+
+            // 更新奏折内容
+            updateMemorialContent(memorialData);
+
+            // 启动计时器
+            startMemorialTimer();
+        }
+
+        // 启动奏折计时器
+        function startMemorialTimer() {
+            // 如果游戏已结束，不启动计时器
+            if (gameEnded) return;
+
+            // 清除之前的计时器
+            if (currentMemorialTimer) {
+                clearTimeout(currentMemorialTimer);
+            }
+
+            // 设置计时器
+            currentMemorialTimer = setTimeout(() => {
+                // 再次检查游戏是否已结束
+                if (gameEnded) return;
+
+                // 时间到，将奏折加入队列
+                addToQueue();
+                // 显示下一个奏折
+                showRandomMemorial();
+            }, memorialTimeLimit);
+        }
+
+        // 将奏折加入队列
+        function addToQueue() {
+            // 如果游戏已结束，不添加奏折到队列
+            if (gameEnded) return;
+
+            pendingMemorials++;
+            memorialQueue.push({
+                title: document.querySelector('.memorial-title').textContent,
+                from: document.querySelector('.memorial-from').textContent,
+                content: document.querySelector('.memorial-content').textContent,
+                type: document.getElementById('memorial-card').getAttribute('data-type'),
+                correct: document.getElementById('memorial-card').getAttribute('data-correct')
+            });
+
+            // 更新队列显示
+            document.getElementById('queue-count').textContent = pendingMemorials;
+
+            // 播放队列增加音效
+            playSound(200, 0.3, 'square');
+
+            // 显示提示
+            showToast(`奏折已加入队列！当前队列：${pendingMemorials}`, 'accent');
+        }
+
+        // 更新奏折内容
+        function updateMemorialContent(memorialData) {
+            const memorialCard = document.getElementById('memorial-card');
+            const titleEl = memorialCard.querySelector('.memorial-title');
+            const fromEl = memorialCard.querySelector('.memorial-from');
+            const contentEl = memorialCard.querySelector('.memorial-content');
+
+            // 添加进入动画
+            memorialCard.style.animation = 'zoomIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+
+            titleEl.textContent = memorialData.title;
+            fromEl.textContent = memorialData.from;
+            contentEl.textContent = memorialData.content;
+
+            // 存储奏折数据以便判断
+            memorialCard.setAttribute('data-type', memorialData.type);
+            memorialCard.setAttribute('data-correct', memorialData.correct);
+
+            // 根据奏折类型添加不同的视觉效果
+            if (memorialData.type === "正经") {
+                memorialCard.classList.add('approve-effect');
+            } else if (memorialData.type === "拍马屁") {
+                memorialCard.classList.add('reject-effect');
+            }
+
+            // 清除之前的动画类
+            setTimeout(() => {
+                memorialCard.classList.remove('approve-effect', 'reject-effect');
+            }, 800);
+        }
+        
+        // 下一份奏折
+        function nextMemorial() {
+            if (gamePaused || gameEnded) return;
+
+            const memorialCard = document.getElementById('memorial-card');
+            // 重置卡片样式
+            memorialCard.classList.remove('slide-out-left', 'slide-out-right', 'keyboard-focus');
+            memorialCard.style.transform = 'translateX(-50%)';
+            memorialCard.style.animation = '';
+            
+            // 显示新的奏折
+            setTimeout(() => {
+                memorialCard.classList.add('slide-in');
+                
+                // 优先处理队列中的奏折
+                if (memorialQueue.length > 0) {
+                    processQueueMemorial();
+                } else {
+                    showRandomMemorial();
+                }
+
+                setTimeout(() => {
+                    memorialCard.classList.remove('slide-in');
+                }, 600);
+            }, 100);
+        }
+
+        // 处理队列中的奏折
+        function processQueueMemorial() {
+            if (memorialQueue.length === 0 || gameEnded) return;
+
+            // 从队列中取出第一个奏折
+            const queuedMemorial = memorialQueue.shift();
+            pendingMemorials--;
+
+            // 更新队列显示
+            document.getElementById('queue-count').textContent = pendingMemorials;
+
+            // 显示队列中的奏折
+            const memorialCard = document.getElementById('memorial-card');
+            const titleEl = memorialCard.querySelector('.memorial-title');
+            const fromEl = memorialCard.querySelector('.memorial-from');
+            const contentEl = memorialCard.querySelector('.memorial-content');
+
+            titleEl.textContent = queuedMemorial.title;
+            fromEl.textContent = queuedMemorial.from;
+            contentEl.textContent = queuedMemorial.content;
+
+            // 存储奏折数据以便判断
+            memorialCard.setAttribute('data-type', queuedMemorial.type);
+            memorialCard.setAttribute('data-correct', queuedMemorial.correct);
+
+            // 启动计时器
+            startMemorialTimer();
+
+            // 播放队列处理音效
+            playSound(400, 0.2, 'sine');
+
+            // 显示提示
+            showToast(`处理队列奏折！剩余：${pendingMemorials}`, 'royal');
+        }
+        // 面板已固定，无需拖拽功能
+    </script>
+</body>
+
+</html>
